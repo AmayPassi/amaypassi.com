@@ -1,0 +1,2458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Amay Passi — Redesign Preview (Swiss Signal)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23E30613'/%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   SWISS SIGNAL DESIGN SYSTEM — Tokens (Day & Dark)
+   Strict 2+1 palette: Black #0A0A0A, White #FFFFFF, Signal Red #E30613
+   (Dark mode accent #FF4D42 for legibility)
+   ========================================================= */
+.site-root[data-theme="light"] {
+  --bg: #FFFFFF;
+  --paper: #F7F7F5;
+  --ink: #0A0A0A;
+  --muted: #525252;
+  --tint: #F4F4F2;
+  --card: #FFFFFF;
+  --line: #D9D9D6;
+  --line-strong: #0A0A0A;
+  --accent: #E30613;
+  --on-accent: #FFFFFF;
+  --inv-bg: #0A0A0A;
+  --inv-ink: #FFFFFF;
+  --soft: #EBEBE8;
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-line: rgba(10, 10, 10, 0.16);
+}
+.site-root[data-theme="dark"] {
+  --bg: #0D0E11;
+  --paper: #14161A;
+  --ink: #F5F5F2;
+  --muted: #A8A8A8;
+  --tint: #16181D;
+  --card: #1C1E24;
+  --line: #2F323A;
+  --line-strong: #F5F5F2;
+  --accent: #FF4D42;
+  --on-accent: #0A0A0A;
+  --inv-bg: #F5F5F2;
+  --inv-ink: #0A0A0A;
+  --soft: #262932;
+  --glass: rgba(18, 20, 25, 0.76);
+  --glass-line: rgba(255, 255, 255, 0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 88px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 12px 18px;
+  font-weight: 700;
+  z-index: 100;
+  text-decoration: none;
+}
+.skip-link:focus { left: 16px; top: 16px; }
+.site-root {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 Inter, 'Helvetica Neue', Helvetica, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  transition: background-color 220ms cubic-bezier(0.23, 1, 0.32, 1), color 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+h1, h2, h3, h4, .disp {
+  font-family: Inter, 'Helvetica Neue', Helvetica, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: clamp(18px, 4.5vw, 48px);
+}
+.muted { color: var(--muted); }
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preview utility bar (strictly for reviewing pages in this prototype) */
+.preview-bar {
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--accent);
+}
+.preview-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.preview-bar .tag-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.preview-bar .tag-live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  display: inline-block;
+}
+.preview-bar .page-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preview-bar .page-pills button {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--inv-ink) 35%, transparent);
+  color: var(--inv-ink);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 28px;
+  transition: background-color 180ms cubic-bezier(0.23,1,0.32,1), border-color 180ms cubic-bezier(0.23,1,0.32,1), color 180ms cubic-bezier(0.23,1,0.32,1);
+}
+.preview-bar .page-pills button.active,
+.preview-bar .page-pills button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Swiss Micro-labels & Kicker */
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.kicker::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  background: var(--accent);
+  display: inline-block;
+}
+.micro {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Motion & Buttons (per AGENTS.md) */
+.press {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.press:active { transform: scale(0.97); }
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border: 2px solid var(--line-strong);
+  background: transparent;
+  cursor: pointer;
+  transition: color 220ms cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 220ms cubic-bezier(0.23, 1, 0.32, 1),
+              transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 320ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.btn::after {
+  content: "\2192";
+  font-weight: 700;
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn.no-arrow::after { content: none; }
+.btn:hover {
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.btn:hover::before { transform: scaleX(1); }
+.btn:hover::after { transform: translateX(4px); }
+.btn.pri {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.btn.pri::before { background: var(--ink); }
+.btn.pri:hover {
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.btn.dark {
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+  border-color: var(--inv-bg);
+}
+.btn.dark:hover {
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+/* Header */
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--line-strong);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+}
+.brand .sq {
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  flex: none;
+}
+nav.main-nav {
+  display: flex;
+  align-items: center;
+}
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+@media (min-width: 820px) { .nav-links { display: flex; } }
+
+.nav-btn {
+  background: transparent;
+  border: 0;
+  padding: 0 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.nav-btn:hover { color: var(--accent); }
+.nav-btn.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+.nav-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.23,1,0.32,1), color 180ms cubic-bezier(0.23,1,0.32,1), transform 160ms cubic-bezier(0.23,1,0.32,1);
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--line-strong);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@media (min-width: 820px) { .menu-toggle { display: none; } }
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 18px;
+  background: var(--bg);
+}
+.mobile-drawer.open { display: block; }
+@media (min-width: 820px) { .mobile-drawer.open { display: none; } }
+.mobile-drawer .m-list {
+  display: grid;
+  gap: 4px;
+}
+.mobile-drawer button {
+  text-align: left;
+  padding: 12px 8px;
+  min-height: 46px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mobile-drawer button.active { color: var(--accent); }
+
+/* Page container + entrance */
+.page-view {
+  display: none;
+  animation: pageIn 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.page-view.active { display: block; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   HOME PAGE — Editorial Swiss Landing
+   ========================================================= */
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.status-strip .avail {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-strip .avail::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 28px;
+  padding-block: clamp(24px, 3.6vw, 44px) clamp(28px, 4vw, 44px);
+  align-items: center;
+}
+@media (min-width: 860px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 7.8fr) minmax(0, 4.2fr);
+    gap: clamp(28px, 4.5vw, 56px);
+  }
+}
+.hero-h1 {
+  font-size: clamp(38px, 5.8vw, 76px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  margin-top: 16px;
+}
+.hero-h1 .accent-word { color: var(--accent); }
+.hero-lead {
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 38em;
+  margin-top: 20px;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.portrait-card {
+  justify-self: start;
+  width: min(272px, 100%);
+}
+@media (min-width: 860px) { .portrait-card { justify-self: end; margin-right: 14px; } }
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--tint);
+}
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(14px, 14px);
+  background: var(--accent);
+}
+.portrait-frame img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.06);
+  border: 2px solid var(--line-strong);
+}
+.portrait-caption {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 2px solid var(--line-strong);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* KPI Ledger */
+.kpi-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 3px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 860px) {
+  .kpi-ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.kpi-cell {
+  padding: 22px 16px 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.kpi-cell:nth-child(even) {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+@media (min-width: 860px) {
+  .kpi-cell {
+    padding: 26px 20px;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+  .kpi-cell:first-child { padding-left: 0; border-left: 0; }
+}
+.kpi-num {
+  display: block;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.kpi-num::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 4px;
+  background: var(--accent);
+  margin-top: 10px;
+}
+.kpi-label {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: 10px;
+}
+
+/* Section spacing & headers */
+.sec { padding-block: clamp(44px, 6vw, 76px); }
+.sec-border { border-top: 1px solid var(--line); }
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 32px;
+}
+.sec-title {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.02;
+  margin-top: 10px;
+  max-width: 18em;
+}
+.sec-sub {
+  color: var(--muted);
+  max-width: 38em;
+  margin-top: 10px;
+}
+
+/* 3-Step Method Grid */
+.method-grid {
+  display: grid;
+  gap: 0;
+  border-top: 3px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 780px) {
+  .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.method-card {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 780px) {
+  .method-card {
+    padding: 28px 24px;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+  .method-card:first-child { padding-left: 0; border-left: 0; }
+}
+.method-num {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.method-card h3 {
+  font-size: 22px;
+  line-height: 1.15;
+  margin-top: 10px;
+}
+.method-card p {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+/* Featured Case Cards — Asymmetric Swiss Editorial Layout */
+.case-grid {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 860px) {
+  .case-grid { grid-template-columns: 1.15fr 0.85fr; }
+  .case-card.flagship {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 28px;
+    align-items: center;
+    border-top: 6px solid var(--accent);
+  }
+}
+.flagship-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.flagship-stats b {
+  display: block;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1;
+  color: var(--accent);
+}
+.flagship-stats span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.case-card {
+  border: 2px solid var(--line-strong);
+  background: var(--card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.case-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+.case-card .case-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.case-card h3 {
+  font-size: 22px;
+  line-height: 1.12;
+  margin-top: 14px;
+}
+.case-pbr {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.case-pbr div {
+  border-left: 3px solid var(--line);
+  padding-left: 12px;
+}
+.case-pbr div.res { border-left-color: var(--accent); }
+.case-pbr b {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case-pbr div.res b { color: var(--accent); }
+
+/* Split Teaser Band (About + Lab) */
+.split-band {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 780px) {
+  .split-band { grid-template-columns: 1.15fr 0.85fr; }
+}
+.band-box {
+  background: var(--tint);
+  border-top: 4px solid var(--line-strong);
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.band-box.accent-top { border-top-color: var(--accent); }
+.band-box h3 { font-size: clamp(24px, 3vw, 32px); line-height: 1.08; }
+
+/* =========================================================
+   ABOUT PAGE — Professional Portrait & Operating Manual
+   ========================================================= */
+.page-hero {
+  padding-block: clamp(32px, 5vw, 56px) clamp(24px, 3vw, 36px);
+  border-bottom: 3px solid var(--line-strong);
+}
+.page-hero h1 {
+  font-size: clamp(36px, 5.5vw, 68px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  margin-top: 14px;
+  max-width: 15em;
+}
+.page-hero .lead {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--muted);
+  max-width: 40em;
+  margin-top: 18px;
+}
+
+.about-grid {
+  display: grid;
+  gap: 36px;
+  padding-block: 44px;
+}
+@media (min-width: 880px) {
+  .about-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
+}
+.editorial-copy p {
+  font-size: 17px;
+  line-height: 1.68;
+  margin-bottom: 18px;
+}
+.editorial-copy p.drop-lead {
+  font-size: clamp(20px, 2.3vw, 24px);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+.dossier-box {
+  border: 2px solid var(--line-strong);
+  background: var(--tint);
+  padding: 24px;
+  align-self: start;
+}
+.dossier-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.dossier-row:first-of-type { border-top: 2px solid var(--line-strong); margin-top: 14px; }
+.dossier-row b {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.principles-grid {
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 720px) {
+  .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.principle-card {
+  border-top: 4px solid var(--accent);
+  background: var(--tint);
+  padding: 24px;
+}
+.principle-card h3 { font-size: 20px; margin-top: 8px; }
+.principle-card p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+
+/* =========================================================
+   WORK & DEMOS PAGE — 7 Skills Explorer
+   ========================================================= */
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding-block: 36px 56px;
+}
+@media (min-width: 960px) {
+  .explorer {
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+  }
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scrollbar-width: thin;
+}
+@media (min-width: 960px) {
+  .tabs {
+    flex-direction: column;
+    overflow: visible;
+    padding: 0;
+    position: sticky;
+    top: 90px;
+    border-top: 3px solid var(--line-strong);
+  }
+}
+.tab {
+  flex: none;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 2px;
+  border: 2px solid var(--line-strong);
+  background: transparent;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 180ms cubic-bezier(0.23,1,0.32,1), color 180ms cubic-bezier(0.23,1,0.32,1), border-color 180ms cubic-bezier(0.23,1,0.32,1);
+}
+.tab .n { color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
+.tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+@media (min-width: 960px) {
+  .tab {
+    white-space: normal;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding: 14px 8px;
+    min-height: 54px;
+  }
+  .tab[aria-selected="true"] {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 4px 0 0 var(--accent);
+    padding-left: 16px;
+  }
+}
+.panel {
+  background: var(--tint);
+  border-top: 4px solid var(--accent);
+  padding: clamp(20px, 3vw, 34px);
+  min-width: 0;
+}
+.panel[hidden] { display: none; }
+.panel h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.08; }
+.pbr-strip {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 680px) {
+  .pbr-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.pbr-strip div b {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.pbr-strip div span { font-size: 14px; color: var(--muted); }
+
+.demo {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2.5vw, 24px);
+  margin-top: 20px;
+}
+.demo-h {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.demo-h::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  background: var(--accent);
+}
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 2px;
+  border: 2px solid var(--line-strong);
+  background: transparent;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.23,1,0.32,1), color 180ms cubic-bezier(0.23,1,0.32,1), border-color 180ms cubic-bezier(0.23,1,0.32,1);
+}
+.pill[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.lab-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.log { list-style: none; margin: 0; padding: 0; }
+.log li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.log li:first-child { border-top: 0; }
+.who {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 0;
+  text-align: center;
+  border-radius: 2px;
+  align-self: start;
+}
+.who.me { background: var(--accent); color: var(--on-accent); }
+.who.ai { background: var(--inv-bg); color: var(--inv-ink); }
+.row-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.row-item b { flex: 0 0 110px; }
+.row-item span { flex: 1 1 200px; color: var(--muted); }
+.big { font-weight: 600; font-size: 17px; line-height: 1.4; }
+.tools-line { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+/* Waterfall */
+.wf-chart {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(6px, 1.5vw, 14px);
+  height: 220px;
+  border-bottom: 3px solid var(--line-strong);
+  margin-top: 14px;
+}
+.wf-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+.wf-val { font-weight: 700; font-size: 12px; margin-bottom: 6px; white-space: nowrap; }
+.wf-bar {
+  width: 100%;
+  transition: height 260ms cubic-bezier(0.77, 0, 0.175, 1), margin-bottom 260ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.wf-names {
+  display: flex;
+  gap: clamp(6px, 1.5vw, 14px);
+  padding-top: 8px;
+}
+.wf-names div { flex: 1 1 0; text-align: center; font-size: 12px; color: var(--muted); }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 14px; }
+.checks label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: 14px; }
+.checks input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* Tables & Steppers */
+.scroll { overflow-x: auto; }
+table.swiss-tbl {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+table.swiss-tbl th, table.swiss-tbl td {
+  text-align: left;
+  padding: 10px 10px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+table.swiss-tbl thead th { border-bottom: 3px solid var(--line-strong); font-weight: 700; }
+table.swiss-tbl tfoot th, table.swiss-tbl tfoot td { border-top: 3px solid var(--line-strong); border-bottom: 0; font-weight: 700; }
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.step-btn {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line-strong);
+  background: transparent;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+}
+.stepper span { min-width: 26px; text-align: center; font-weight: 700; }
+
+/* Status chips */
+.status-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.status-row small { grid-column: 1; color: var(--muted); font-size: 14px; }
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 2px;
+}
+.chip.k { background: var(--inv-bg); color: var(--inv-ink); }
+.chip.g { background: var(--soft); color: var(--ink); }
+
+/* Interactive Storyboard Reel (Skill 7) */
+.reel-box {
+  background: #0A0A0A;
+  color: #FFFFFF;
+  border: 2px solid var(--line-strong);
+  padding: clamp(20px, 3vw, 32px);
+  position: relative;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.reel-progress {
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  width: 100%;
+  overflow: hidden;
+}
+.reel-progress-fill {
+  height: 100%;
+  background: #E30613;
+  width: 0%;
+  transition: width 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reel-scene-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FF4D42;
+}
+.reel-headline {
+  font-size: clamp(24px, 3.6vw, 40px);
+  line-height: 1.05;
+  margin-top: 8px;
+}
+.reel-sub {
+  color: #C9C9D1;
+  font-size: 16px;
+  margin-top: 10px;
+  max-width: 36em;
+}
+.reel-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 14px;
+}
+.reel-metrics b {
+  display: block;
+  font-size: 32px;
+  line-height: 1;
+  color: #FF4D42;
+}
+.reel-metrics span { font-size: 13px; color: #C9C9D1; }
+.reel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  padding-top: 14px;
+}
+
+/* =========================================================
+   EXPERIENCE / CV PAGE
+   ========================================================= */
+.cv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cv-layout {
+  display: grid;
+  gap: 36px;
+  padding-block: 36px 60px;
+}
+@media (min-width: 900px) {
+  .cv-layout { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px; }
+}
+.cv-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--line-strong);
+}
+.cv-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cv-item[hidden] { display: none; }
+.cv-when {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cv-role {
+  font-size: 22px;
+  line-height: 1.2;
+  margin-top: 6px;
+}
+.cv-org {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cv-bullets {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+.cv-bullets li { margin-bottom: 6px; font-size: 15px; }
+
+.cv-side {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.cv-card {
+  background: var(--tint);
+  border-top: 4px solid var(--line-strong);
+  padding: 20px;
+}
+.cv-card.red { border-top-color: var(--accent); }
+.cv-card h3 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+.skill-link-list {
+  display: grid;
+  gap: 6px;
+}
+.skill-link-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  min-height: 44px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.23,1,0.32,1), color 180ms cubic-bezier(0.23,1,0.32,1);
+}
+.skill-link-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* =========================================================
+   LAB PAGE
+   ========================================================= */
+.lab-grid {
+  display: grid;
+  gap: 20px;
+  padding-block: 36px 64px;
+}
+@media (min-width: 780px) {
+  .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.lab-card {
+  border: 2px solid var(--line-strong);
+  background: var(--card);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1);
+}
+.lab-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+.lab-card h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.05; }
+.lab-spec {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 13px;
+}
+.lab-spec b { display: block; font-size: 18px; color: var(--ink); }
+.lab-spec span { color: var(--muted); font-size: 12px; }
+
+/* =========================================================
+   CONTACT PAGE
+   ========================================================= */
+.contact-grid {
+  display: grid;
+  gap: 28px;
+  padding-block: 36px 64px;
+}
+@media (min-width: 860px) {
+  .contact-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; }
+}
+.channel-card {
+  border-top: 3px solid var(--line-strong);
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.channel-card .ch-val { font-size: 19px; font-weight: 700; margin-top: 4px; }
+.composer {
+  background: var(--tint);
+  border-top: 4px solid var(--accent);
+  padding: clamp(20px, 3vw, 32px);
+}
+.field { margin-top: 14px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  border-radius: 2px;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+
+/* Dark CTA Banner & Footer */
+.cta-banner {
+  background: var(--ink);
+  color: var(--bg);
+  border-top: 6px solid var(--accent);
+  padding: clamp(26px, 4.5vw, 52px);
+  display: grid;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+.cta-banner h2 { font-size: clamp(28px, 4.2vw, 48px); line-height: 1.02; max-width: 15em; }
+.cta-banner .btn { border-color: var(--bg); color: var(--bg); }
+.cta-banner .btn.pri { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+footer.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 96px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Floating Liquid-Glass Contact Dock (per AGENTS.md) */
+.dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+.dock a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+.dock a svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.dock a.wa { background: var(--accent); color: var(--on-accent); }
+.dock a.li { background: var(--ink); color: var(--bg); }
+.dock a.em { background: var(--soft); color: var(--ink); }
+.dock .num {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 240ms cubic-bezier(0.23,1,0.32,1), opacity 200ms cubic-bezier(0.23,1,0.32,1), margin 240ms cubic-bezier(0.23,1,0.32,1);
+}
+@media (hover: hover) and (min-width: 700px) {
+  .dock a:hover .num, .dock a:focus-visible .num {
+    max-width: 190px;
+    opacity: 1;
+    margin-left: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<div class="site-root" id="siteRoot" data-theme="light">
+
+  <!-- INTERACTIVE PROTOTYPE PAGE SWITCHER -->
+  <div class="preview-bar">
+    <div class="wrap preview-bar-inner">
+      <span class="tag-live">Redesign Prototype · 6 Pages</span>
+      <div class="page-pills" id="previewBarBtns">
+        <button type="button" data-go="home" class="active">01 Home</button>
+        <button type="button" data-go="about">02 About</button>
+        <button type="button" data-go="work">03 Work &amp; Demos</button>
+        <button type="button" data-go="cv">04 Experience / CV</button>
+        <button type="button" data-go="lab">05 Lab</button>
+        <button type="button" data-go="contact">06 Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSISTENT SWISS HEADER (Left-aligned primary nav per NN Group left-side bias) -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-left">
+        <button type="button" class="brand" data-go="home">
+          <span class="sq" aria-hidden="true"></span>
+          <span>Amay Passi</span>
+        </button>
+
+        <nav class="main-nav" aria-label="Primary">
+          <div class="nav-links" id="desktopNav">
+            <button type="button" class="nav-btn active" data-go="home" aria-current="page">Home</button>
+            <button type="button" class="nav-btn" data-go="about">About</button>
+            <button type="button" class="nav-btn" data-go="work">Work &amp; Demos</button>
+            <button type="button" class="nav-btn" data-go="cv">Experience</button>
+            <button type="button" class="nav-btn" data-go="lab">Lab</button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="theme-btn press" id="themeBtn" aria-pressed="false">Dark</button>
+        <button type="button" class="btn dark press" data-go="contact" style="min-height:44px;padding:0 16px;font-size:14px">Contact</button>
+        <button type="button" class="menu-toggle press" id="menuToggle" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="wrap m-list">
+        <button type="button" data-go="home" class="active" aria-current="page"><span>Home</span><span class="mono">01</span></button>
+        <button type="button" data-go="about"><span>About Me</span><span class="mono">02</span></button>
+        <button type="button" data-go="work"><span>Work &amp; Demos</span><span class="mono">03</span></button>
+        <button type="button" data-go="cv"><span>Experience / CV</span><span class="mono">04</span></button>
+        <button type="button" data-go="lab"><span>Lab</span><span class="mono">05</span></button>
+        <button type="button" data-go="contact"><span>Contact</span><span class="mono">06</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="mainContent">
+
+    <!-- =====================================================
+         PAGE 01: HOME (LANDING)
+         ===================================================== -->
+    <div class="page-view active" id="page-home">
+      <div class="status-strip">
+        <span class="avail">Senior Data Analyst · Allianz Technology, Barcelona</span>
+        <span class="mono">PORTFOLIO &amp; LIVING CV · 2026</span>
+      </div>
+
+      <section class="hero-grid">
+        <div>
+          <p class="kicker">Data Analyst · Builds With AI</p>
+          <h1 class="hero-h1">I find the problem in the data, then build the <span class="accent-word">fix with AI.</span></h1>
+          <p class="hero-lead">Senior Data Analyst in Barcelona with a business intelligence background. I turn messy enterprise reporting into clear executive visuals — and when a dashboard exposes a broken process, I direct AI coding agents to ship the working software myself.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn pri press" data-go="work">Try the 7 live demos</button>
+            <button type="button" class="btn press" data-go="about">About me</button>
+            <button type="button" class="btn press" data-go="cv">Read Experience / CV</button>
+          </div>
+        </div>
+
+        <div class="portrait-card">
+          <div class="portrait-frame">
+            <img src="/assets/portrait.jpg" width="308" height="385" alt="Portrait of Amay Passi in a suit standing in an office with a city skyline behind him">
+          </div>
+          <div class="portrait-caption">
+            <span>Fig. 01 — Amay Passi</span>
+            <span class="mono">41.38° N, 2.17° E</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="kpi-ledger" aria-label="Career highlights">
+        <div class="kpi-cell">
+          <span class="kpi-num">3+ yrs</span>
+          <span class="kpi-label">Enterprise analytics &amp; reporting at Allianz Technology</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-num">10+</span>
+          <span class="kpi-label">Executive Power BI dashboards delivered for leadership</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-num">20+</span>
+          <span class="kpi-label">Global HR business partners planning in a tool I built</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-num">3 mos</span>
+          <span class="kpi-label">Sketch to live TypeScript &amp; React approval portal (~70 approvers)</span>
+        </div>
+      </div>
+
+      <!-- HOW I WORK -->
+      <section class="sec">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">How I Work</p>
+            <h2 class="sec-title">Analyst habits applied to AI-built software.</h2>
+          </div>
+          <p class="sec-sub">I am not a software engineer by training — I am an analyst who knows how to brief, steer, reconcile, and test AI coding agents until real teams can rely on the result.</p>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-card">
+            <span class="method-num">01 / DIAGNOSE</span>
+            <h3>Question the numbers first</h3>
+            <p>Before writing a brief or a query, I check whether the numbers reconcile to zero and where the underlying business process breaks down.</p>
+          </div>
+          <div class="method-card">
+            <span class="method-num">02 / DIRECT AI</span>
+            <h3>Brief, steer, and decide</h3>
+            <p>I break business rules into plain-language briefs for AI coding agents (Claude Code), review every edge case, and own every product decision.</p>
+          </div>
+          <div class="method-card">
+            <span class="method-num">03 / VERIFY</span>
+            <h3>Test as real users before shipping</h3>
+            <p>Every tool is tested across user roles, guarded against silent data loss, and explained plainly so non-technical stakeholders adopt it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED WORK (10-SECOND SUMMARY) -->
+      <section class="sec sec-border">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Selected Work</p>
+            <h2 class="sec-title">Three projects in ten seconds.</h2>
+          </div>
+          <button type="button" class="btn press" data-go="work">See all 7 skills &amp; demos</button>
+        </div>
+
+        <div class="case-grid">
+          <article class="case-card flagship">
+            <div>
+              <div class="case-top">
+                <span class="micro">01 · Flagship Case · AI-Built Software</span>
+                <span class="chip">TypeScript &amp; React</span>
+              </div>
+              <h3 style="font-size:clamp(26px,3vw,34px)">Hiring-Approval Portal</h3>
+              <div class="case-pbr">
+                <div><b>Problem</b>Hiring approvals lived in scattered forms, spreadsheets, and email chains.</div>
+                <div><b>What I built</b>Directed AI coding agents across 233 commits and 23 releases to ship a single Azure SSO portal.</div>
+                <div class="res"><b>Result</b>Live in 3 months with ~70 approvers using automated location rules and instant notifications.</div>
+              </div>
+            </div>
+            <div style="display:grid;gap:16px">
+              <div class="flagship-stats">
+                <div><b>233</b><span>commits directed</span></div>
+                <div><b>23</b><span>shipped releases</span></div>
+                <div><b>~70</b><span>approvers live</span></div>
+              </div>
+              <button type="button" class="btn pri press" data-go="work" data-skill="0">Try the live rule engine demo</button>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="micro">02 · Power BI &amp; SQL</span>
+                <span class="chip k">Write-back</span>
+              </div>
+              <h3>Global Workforce Planning Tool</h3>
+              <div class="case-pbr">
+                <div><b>Problem</b>Three-year headcount forecasts were collected via offline spreadsheets that went stale immediately.</div>
+                <div><b>What I built</b>Interactive Power BI planning report with SQL write-back and Power Automate approvals.</div>
+                <div class="res"><b>Result</b>20+ HR business partners worldwide submit and track live forecasts in one place.</div>
+              </div>
+            </div>
+            <button type="button" class="btn press" data-go="work" data-skill="4">Try the planning grid demo</button>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="micro">03 · Data Visualisation</span>
+                <span class="chip g">Power BI · DAX</span>
+              </div>
+              <h3>Headcount Reconciliation Bridge</h3>
+              <div class="case-pbr">
+                <div><b>Problem</b>Monthly headcount totals moved without showing leadership what actually drove the change.</div>
+                <div><b>What I built</b>Automated waterfall attribution model in Power BI &amp; SQL, catching double-counted staff.</div>
+                <div class="res"><b>Result</b>Reconciles to zero every month so leadership reads the full movement in seconds.</div>
+              </div>
+            </div>
+            <button type="button" class="btn press" data-go="work" data-skill="1">Try the waterfall demo</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- SPLIT TEASER: ABOUT & LAB -->
+      <section class="sec sec-border">
+        <div class="split-band">
+          <div class="band-box">
+            <div>
+              <p class="kicker">About Amay</p>
+              <h3 style="margin-top:12px">Business mind, analytical discipline, AI leverage.</h3>
+              <p class="muted" style="margin-top:12px">From an MSc thesis predicting US election outcomes at Maastricht University to teaching Power BI and GenAI Essentials at Allianz Technology in Barcelona.</p>
+            </div>
+            <div><button type="button" class="btn press" data-go="about">Read my full story</button></div>
+          </div>
+
+          <div class="band-box accent-top">
+            <div>
+              <p class="kicker">Lab</p>
+              <h3 style="margin-top:12px">Personal tools &amp; live experiments.</h3>
+              <p class="muted" style="margin-top:12px">Includes APTO — a Spanish DGT driving theory mock-exam trainer with offline progress — plus direct access to all seven interactive demos.</p>
+            </div>
+            <div><button type="button" class="btn pri press" data-go="lab">Open the Lab</button></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-banner">
+        <p class="kicker" style="color:var(--accent)">Next Step</p>
+        <h2>Hiring for an analytics or AI-builder role, or have a process that needs fixing?</h2>
+        <p style="max-width:38em;opacity:0.85">I’m always happy to walk through any of these projects live in ten minutes.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
+          <button type="button" class="btn pri press" data-go="contact">Get in touch</button>
+          <a class="btn press" href="mailto:amaypassi@gmail.com">amaypassi@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         PAGE 02: ABOUT ME
+         ===================================================== -->
+    <div class="page-view" id="page-about">
+      <section class="page-hero">
+        <p class="kicker">About Me</p>
+        <h1>Analyst first. Builder by necessity.</h1>
+        <p class="lead">I studied business and business intelligence, not computer science. Working closely with executive data taught me where organisations get stuck — and AI coding agents gave me the leverage to build the fixes myself.</p>
+      </section>
+
+      <section class="about-grid">
+        <div class="editorial-copy">
+          <p class="drop-lead">When a dashboard exposes a broken process, a better chart isn’t enough — you want to fix the process itself.</p>
+          <p>My path into analytics started with curiosity about how complex systems behave. At Maastricht University, I completed a BSc in Business &amp; Business Economics followed by an MSc in Business Intelligence and Smart Services, where my master’s thesis built a predictive model for US election outcomes.</p>
+          <p>In December 2022, I joined Allianz Technology in Barcelona as a Junior Data Analyst. I started by building clean data pipelines, governance standards, and executive Power BI dashboards so different departments could work from one source of truth.</p>
+          <p>As a Senior Data Analyst, my work expanded from reporting to building operational tools: a global workforce planning tool used by 20+ HR business partners, automated approval workflows, and — most recently — a full hiring-approval portal in TypeScript and React shipped in three months by briefing, steering, and rigorously testing AI coding agents.</p>
+          <p>Outside project delivery, I teach Power BI and GenAI Essentials internally and mentor new colleagues joining the analytics team. I care deeply about explaining complex data in plain language and making AI practical for everyday business teams.</p>
+        </div>
+
+        <aside class="dossier-box">
+          <p class="kicker">Profile Dossier</p>
+          <div class="dossier-row"><b>Name</b><span>Amay Passi</span></div>
+          <div class="dossier-row"><b>Role</b><span>Senior Data Analyst, Allianz Technology</span></div>
+          <div class="dossier-row"><b>Base</b><span>Barcelona, Spain</span></div>
+          <div class="dossier-row"><b>Education</b><span>MSc Business Intelligence &amp; Smart Services · BSc Business Economics (Maastricht) · IB Diploma (Munich)</span></div>
+          <div class="dossier-row"><b>Languages</b><span>English (Fluent), Hindi/Urdu (Fluent), Spanish (Basic), German (Basic)</span></div>
+          <div class="dossier-row"><b>Teaching</b><span>Power BI &amp; GenAI Essentials instructor, team mentor</span></div>
+          <div class="dossier-row"><b>Positioning</b><span>Senior Data Analyst &amp; expert AI builder (not a traditional SWE)</span></div>
+        </aside>
+      </section>
+
+      <section class="sec sec-border">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Operating Principles</p>
+            <h2 class="sec-title">Four habits that keep my work honest.</h2>
+          </div>
+        </div>
+        <div class="principles-grid">
+          <div class="principle-card">
+            <span class="micro">Principle 01</span>
+            <h3>Reconcile to zero</h3>
+            <p>If a headcount bridge or reorganisation report shows a stray +1 that shouldn’t exist, I don’t gloss over it — I trace every record until the math holds.</p>
+          </div>
+          <div class="principle-card">
+            <span class="micro">Principle 02</span>
+            <h3>Fail safely, never silently</h3>
+            <p>Month-end data pipelines should back up first and halt cleanly if a manual edit is at risk, rather than silently overwriting someone’s work.</p>
+          </div>
+          <div class="principle-card">
+            <span class="micro">Principle 03</span>
+            <h3>Plain language over jargon</h3>
+            <p>Recruiters, HR partners, and senior executives shouldn’t need a translator. Every dashboard, rule explanation, and brief is written to be understood in seconds.</p>
+          </div>
+          <div class="principle-card">
+            <span class="micro">Principle 04</span>
+            <h3>Direct AI, own the testing</h3>
+            <p>AI agents write code quickly, but judgment is human. I write clear product briefs, challenge edge cases, and test every flow from multiple user perspectives.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         PAGE 03: WORK & DEMOS (ALL 7 INTERACTIVE SKILLS)
+         ===================================================== -->
+    <div class="page-view" id="page-work">
+      <section class="page-hero">
+        <p class="kicker">Work &amp; Interactive Demos</p>
+        <h1>Seven skills, each with proof you can try.</h1>
+        <p class="lead">Every skill listed on this site has a working demo modelled on a real project and running on invented data. Pick a skill below to test it.</p>
+      </section>
+
+      <div class="explorer">
+        <div class="tabs" role="tablist" aria-label="Skills" id="skillTabs"></div>
+        <div id="skillPanels">
+
+          <!-- 01 -->
+          <div class="panel" role="tabpanel" data-tab="Building software with AI agents">
+            <p class="micro">Skill 01 · AI-Assisted Software</p>
+            <h2 style="margin-top:6px">A hiring-approval portal, live in three months</h2>
+            <div class="pbr-strip">
+              <div><b>Problem</b><span>Hiring approvals lived in forms, spreadsheets, and slow email chains.</span></div>
+              <div><b>What I built</b><span>Directed AI coding agents through 233 commits &amp; 23 releases in TypeScript and React.</span></div>
+              <div><b>Result</b><span>Live on Azure with SSO and ~70 approvers using automated location rules.</span></div>
+            </div>
+            <div class="demo">
+              <p class="demo-h">How one feature was built</p>
+              <ol class="log">
+                <li><span class="who me">Me</span><span>The brief: suggest hiring locations from two sets of rules, and explain the suggestion.</span></li>
+                <li><span class="who ai">AI</span><span>Built the form section, the rule engine, and its automated tests.</span></li>
+                <li><span class="who me">Me</span><span>The decision: show only locations both rule sets agree on, and require a reason otherwise.</span></li>
+                <li><span class="who me">Me</span><span>Tested it as two different user roles before shipping to production.</span></li>
+              </ol>
+            </div>
+            <div class="demo">
+              <p class="demo-h">Try the finished rule engine</p>
+              <p class="lab-lbl">Service</p><div class="pills" id="locServices"></div>
+              <p class="lab-lbl">Skill being hired</p><div class="pills" id="locSkills"></div>
+              <div id="locOut" aria-live="polite"></div>
+            </div>
+            <p class="tools-line">Stack: Claude Code, TypeScript and React, hosted on Azure with single sign-on.</p>
+          </div>
+
+          <!-- 02 -->
+          <div class="panel" role="tabpanel" data-tab="Data visualisation" hidden>
+            <p class="micro">Skill 02 · Executive Visualisation</p>
+            <h2 style="margin-top:6px">Where did the headcount go?</h2>
+            <div class="pbr-strip">
+              <div><b>Problem</b><span>Leadership saw a net headcount number with no visibility into what drove the change.</span></div>
+              <div><b>What I built</b><span>Monthly Power BI waterfall bridge attributing every movement to a specific cause.</span></div>
+              <div><b>Result</b><span>Caught double-counted staff during build; chart now reconciles to zero every month.</span></div>
+            </div>
+            <div class="demo">
+              <p class="demo-h">Interactive waterfall bridge</p>
+              <p class="big" id="brSum" aria-live="polite"></p>
+              <div class="wf-chart" id="brChart" role="img" aria-label="Waterfall chart from baseline headcount to latest month"></div>
+              <div class="wf-names" id="brNames" aria-hidden="true"></div>
+              <div class="checks" id="brChecks"></div>
+            </div>
+            <p class="tools-line">Stack: Power BI, DAX, and SQL.</p>
+          </div>
+
+          <!-- 03 -->
+          <div class="panel" role="tabpanel" data-tab="Analytical problem-solving" hidden>
+            <p class="micro">Skill 03 · Analytical Rigour</p>
+            <h2 style="margin-top:6px">Catching a number that could not be true</h2>
+            <div class="pbr-strip">
+              <div><b>Problem</b><span>After a reorganisation, the standard report showed staff appearing out of nowhere (+1).</span></div>
+              <div><b>What I built</b><span>Rebuilt the logic to track each person individually instead of subtracting team totals.</span></div>
+              <div><b>Result</b><span>Separated real transfers and renames from unrelated joiners and leavers.</span></div>
+            </div>
+            <div class="demo">
+              <p class="demo-h">Compare the two methods</p>
+              <div class="pills" id="reTabs"></div>
+              <div class="scroll"><table class="swiss-tbl" id="reTable"></table></div>
+              <p class="big" id="reNote" style="margin-top:14px" aria-live="polite"></p>
+            </div>
+            <p class="tools-line">Stack: Python notebook built with Claude Code (prototype).</p>
+          </div>
+
+          <!-- 04 -->
+          <div class="panel" role="tabpanel" data-tab="Reliable data pipelines" hidden>
+            <p class="micro">Skill 04 · Safe Data Engineering</p>
+            <h2 style="margin-top:6px">A month-end load that cannot lose anyone’s work</h2>
+            <div class="pbr-strip">
+              <div><b>Problem</b><span>Monthly HR extracts risked wiping out manual advisor edits typed into the report.</span></div>
+              <div><b>What I built</b><span>Transactional pipeline that backs up first, matches by fallback ID, and halts on risk.</span></div>
+              <div><b>Result</b><span>Zero silent overwrites: bad months pause safely instead of corrupting live tables.</span></div>
+            </div>
+            <div class="demo">
+              <p class="demo-h">Simulate a monthly load</p>
+              <p class="lab-lbl">What kind of month was it?</p>
+              <div class="pills" id="plScen"></div>
+              <button class="btn dark press" id="plRun" type="button">Run the monthly load</button>
+              <div id="plOut" style="margin-top:16px" aria-live="polite"></div>
+            </div>
+            <p class="tools-line">Stack: Python and SQL on Azure, built with Claude Code.</p>
+          </div>
+
+          <!-- 05 -->
+          <div class="panel" role="tabpanel" data-tab="Power BI and SQL planning tools" hidden>
+            <p class="micro">Skill 05 · Write-Back BI Apps</p>
+            <h2 style="margin-top:6px">Planning inside the report</h2>
+            <div class="pbr-strip">
+              <div><b>Problem</b><span>Forecasts were scattered across emailed spreadsheets with no live variance view.</span></div>
+              <div><b>What I built</b><span>Power BI planning tool with SQL write-back and automated approvals.</span></div>
+              <div><b>Result</b><span>20+ HR business partners worldwide submit and track three-year forecasts live.</span></div>
+            </div>
+            <div class="demo">
+              <p class="demo-h">Try the year-end projection grid</p>
+              <div class="scroll"><table class="swiss-tbl" id="grTable"></table></div>
+              <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px">
+                <button class="btn pri press" id="grSave" type="button">Save to database</button>
+                <p class="big" id="grPlan" aria-live="polite"></p>
+              </div>
+              <p class="muted" id="grNote" style="margin-top:8px;font-size:14px" aria-live="polite"></p>
+            </div>
+            <p class="tools-line">Stack: Power BI, DAX, SQL, Power Automate, and a write-back visual.</p>
+          </div>
+
+          <!-- 06 -->
+          <div class="panel" role="tabpanel" data-tab="Building AI tools for a team" hidden>
+            <p class="micro">Skill 06 · AI Enablement</p>
+            <h2 style="margin-top:6px">An AI reviewer for dashboards</h2>
+            <div class="pbr-strip">
+              <div><b>Problem</b><span>Dashboard design and data-model reviews were manual and inconsistent across the team.</span></div>
+              <div><b>What I built</b><span>Packaged my review checklists into a reusable Claude Code skill with Python checks.</span></div>
+              <div><b>Result</b><span>Every analyst gets the same structured review and certification badge automatically.</span></div>
+            </div>
+            <div class="demo">
+              <p class="demo-h">Run the dashboard reviewer</p>
+              <p class="lab-lbl">Choose a dashboard to audit</p>
+              <div class="pills" id="rvPick"></div>
+              <div id="rvOut" aria-live="polite"></div>
+            </div>
+            <p class="tools-line">Stack: Claude Code skill with Python report scripts.</p>
+          </div>
+
+          <!-- 07 -->
+          <div class="panel" role="tabpanel" data-tab="AI video and storytelling" hidden>
+            <p class="micro">Skill 07 · AI Storytelling</p>
+            <h2 style="margin-top:6px">A 30-second product reel made with AI</h2>
+            <div class="pbr-strip">
+              <div><b>Problem</b><span>Explaining a new internal portal to busy stakeholders takes more than a slide deck.</span></div>
+              <div><b>What I built</b><span>Script, motion animation, and AI voiceover explaining the approval portal in 30 seconds.</span></div>
+              <div><b>Result</b><span>Zero camera, zero editing suite — clear product storytelling built end-to-end with AI.</span></div>
+            </div>
+            <div class="demo">
+              <p class="demo-h">Interactive storyboard player</p>
+              <div class="reel-box" id="reelBox">
+                <div>
+                  <div class="reel-progress"><div class="reel-progress-fill" id="reelBar"></div></div>
+                  <p class="reel-scene-tag" id="reelTag" style="margin-top:16px">Scene 01 / 06 · 0:00–0:05</p>
+                  <h3 class="reel-headline" id="reelHead">Hiring approvals lived in forms, spreadsheets, and inboxes.</h3>
+                  <p class="reel-sub" id="reelSub">Before the portal: five handoffs, manual reminders, and no single status view.</p>
+                  <div class="reel-metrics" id="reelMetrics"></div>
+                </div>
+                <div class="reel-controls">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="btn pri press no-arrow" id="reelPlayBtn" style="min-height:40px;padding:0 16px;font-size:14px">Play 30s sequence</button>
+                    <button type="button" class="btn press no-arrow" id="reelNextBtn" style="min-height:40px;padding:0 14px;font-size:14px;border-color:#fff;color:#fff">Next scene</button>
+                  </div>
+                  <span class="mono" id="reelCounter" style="font-size:12px;color:#C9C9D1">01 / 06</span>
+                </div>
+              </div>
+            </div>
+            <p class="tools-line">Note: On the live site this runs as a full animated reel and MP4 with AI voiceover.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         PAGE 04: EXPERIENCE / CV
+         ===================================================== -->
+    <div class="page-view" id="page-cv">
+      <section class="page-hero">
+        <p class="kicker">Experience &amp; Living CV</p>
+        <h1>Career, education, and verified skills.</h1>
+        <p class="lead">A recruiter-ready view of my track record at Allianz Technology and Maastricht University. Every listed skill links directly to its working demo.</p>
+      </section>
+
+      <div class="cv-toolbar">
+        <div class="pills" style="margin:0" id="cvFilters">
+          <button type="button" class="pill press" data-cv="all" aria-pressed="true">All</button>
+          <button type="button" class="pill press" data-cv="work" aria-pressed="false">Experience</button>
+          <button type="button" class="pill press" data-cv="edu" aria-pressed="false">Education</button>
+        </div>
+        <button type="button" class="btn press no-arrow" id="copyCvBtn" style="min-height:44px;font-size:14px">Copy plain-text summary</button>
+      </div>
+
+      <div class="cv-layout">
+        <ol class="cv-timeline" id="cvList">
+          <li class="cv-item" data-cat="work">
+            <div class="cv-when">2025 – Present · Barcelona</div>
+            <h2 class="cv-role">Senior Data Analyst</h2>
+            <p class="cv-org">Allianz Technology</p>
+            <ul class="cv-bullets">
+              <li>Shipped a global workforce planning tool used by 20+ HR business partners, with automated approvals and live SQL write-back dashboards.</li>
+              <li>Delivered 10+ executive Power BI dashboards for senior leadership with zero-reconciliation headcount bridges.</li>
+              <li>Built and deployed internal web apps on Azure with Claude Code — including a TypeScript and React hiring-approval portal live with ~70 approvers in 3 months.</li>
+              <li>Ran a global skills survey and built the analytics dashboards showing each location its skill gaps.</li>
+              <li>Teach Power BI and GenAI Essentials internally and mentor new colleagues.</li>
+            </ul>
+          </li>
+
+          <li class="cv-item" data-cat="work">
+            <div class="cv-when">Dec 2022 – 2025 · Barcelona</div>
+            <h2 class="cv-role">Junior Data Analyst</h2>
+            <p class="cv-org">Allianz Technology</p>
+            <ul class="cv-bullets">
+              <li>Built reliable monthly data pipelines giving multiple departments a single source of truth.</li>
+              <li>Established data governance practices that measurably improved reporting data quality.</li>
+              <li>Automated operational workflows using Power Automate, Microsoft Lists, and SharePoint.</li>
+            </ul>
+          </li>
+
+          <li class="cv-item" data-cat="edu">
+            <div class="cv-when">2021 – 2022 · Maastricht, Netherlands</div>
+            <h2 class="cv-role">MSc Business Intelligence and Smart Services</h2>
+            <p class="cv-org">Maastricht University</p>
+            <ul class="cv-bullets">
+              <li>Master’s thesis: predictive modelling of US election outcomes.</li>
+            </ul>
+          </li>
+
+          <li class="cv-item" data-cat="edu">
+            <div class="cv-when">2018 – 2021 · Maastricht, Netherlands</div>
+            <h2 class="cv-role">BSc Business and Business Economics</h2>
+            <p class="cv-org">Maastricht University</p>
+          </li>
+
+          <li class="cv-item" data-cat="edu">
+            <div class="cv-when">2016 – 2018 · Munich, Germany</div>
+            <h2 class="cv-role">International Baccalaureate Diploma</h2>
+            <p class="cv-org">Munich International School</p>
+          </li>
+        </ol>
+
+        <aside class="cv-side">
+          <div class="cv-card red">
+            <h3>Skills with Live Proof</h3>
+            <p class="muted" style="font-size:13px;margin-bottom:12px">Click any skill to open its working demo.</p>
+            <div class="skill-link-list">
+              <button type="button" class="skill-link-btn" data-go="work" data-skill="0"><span>Building software with AI</span><span>&rarr;</span></button>
+              <button type="button" class="skill-link-btn" data-go="work" data-skill="1"><span>Data visualisation (Power BI)</span><span>&rarr;</span></button>
+              <button type="button" class="skill-link-btn" data-go="work" data-skill="2"><span>Analytical problem-solving</span><span>&rarr;</span></button>
+              <button type="button" class="skill-link-btn" data-go="work" data-skill="3"><span>Reliable data pipelines</span><span>&rarr;</span></button>
+              <button type="button" class="skill-link-btn" data-go="work" data-skill="4"><span>Power BI &amp; SQL planning tools</span><span>&rarr;</span></button>
+              <button type="button" class="skill-link-btn" data-go="work" data-skill="5"><span>Building AI tools for teams</span><span>&rarr;</span></button>
+              <button type="button" class="skill-link-btn" data-go="work" data-skill="6"><span>AI video &amp; storytelling</span><span>&rarr;</span></button>
+            </div>
+          </div>
+
+          <div class="cv-card">
+            <h3>Languages</h3>
+            <p style="font-size:14px"><b>Fluent:</b> English, Hindi / Urdu</p>
+            <p style="font-size:14px;margin-top:6px"><b>Basic:</b> Spanish, German</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         PAGE 05: LAB
+         ===================================================== -->
+    <div class="page-view" id="page-lab">
+      <section class="page-hero">
+        <p class="kicker">Lab</p>
+        <h1>Tools I build. Things I test.</h1>
+        <p class="lead">Personal web apps and interactive prototypes in one place. Some are open to try right now; others are login-only.</p>
+      </section>
+
+      <section class="lab-grid">
+        <article class="lab-card">
+          <div>
+            <p class="kicker">App 01 · Login Only</p>
+            <h2 style="margin-top:12px">APTO</h2>
+            <p class="muted" style="margin-top:10px">Spanish driving theory trainer built for real exam discipline. Full DGT-format mock exams with a stricter pass mark on top, topic practice, pace indicator, and offline progress saving that resumes where you left off.</p>
+            <div class="lab-spec" style="margin-top:18px">
+              <div><b>30 Qs</b><span>DGT mock format</span></div>
+              <div><b>30 min</b><span>Live pace tracker</span></div>
+              <div><b>&le; 3</b><span>Official APTO rating</span></div>
+            </div>
+          </div>
+          <div>
+            <a class="btn pri press" href="mailto:amaypassi@gmail.com?subject=APTO%20access%20request">Request access</a>
+          </div>
+        </article>
+
+        <article class="lab-card">
+          <div>
+            <p class="kicker">App 02 · Open Demos</p>
+            <h2 style="margin-top:12px">Interactive Skills Suite</h2>
+            <p class="muted" style="margin-top:10px">All seven interactive portfolio demos — including the hiring-approval rule engine, headcount waterfall bridge, month-end pipeline simulator, SQL planning grid, and AI dashboard reviewer.</p>
+            <div class="lab-spec" style="margin-top:18px">
+              <div><b>7</b><span>Working demos</span></div>
+              <div><b>0</b><span>Static mockups</span></div>
+              <div><b>100%</b><span>Invented safe data</span></div>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn press" data-go="work">Open all 7 demos</button>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         PAGE 06: CONTACT
+         ===================================================== -->
+    <div class="page-view" id="page-contact">
+      <section class="page-hero">
+        <p class="kicker">Contact</p>
+        <h1>Let’s talk about your team or your next problem.</h1>
+        <p class="lead">Based in Barcelona. Reach out directly by email, WhatsApp, phone, or LinkedIn — I’m always happy to walk through any project live.</p>
+      </section>
+
+      <section class="contact-grid">
+        <div>
+          <p class="micro" style="margin-bottom:14px">Direct Channels</p>
+          <div class="channel-card">
+            <div>
+              <span class="micro">Email</span>
+              <div class="ch-val">amaypassi@gmail.com</div>
+            </div>
+            <a class="btn press" href="mailto:amaypassi@gmail.com" style="min-height:44px;padding:0 14px;font-size:14px">Email</a>
+          </div>
+          <div class="channel-card">
+            <div>
+              <span class="micro">WhatsApp / Phone</span>
+              <div class="ch-val">+34 669 634 420</div>
+            </div>
+            <a class="btn pri press" href="https://wa.me/34669634420" target="_blank" rel="noopener" style="min-height:44px;padding:0 14px;font-size:14px">WhatsApp</a>
+          </div>
+          <div class="channel-card">
+            <div>
+              <span class="micro">LinkedIn</span>
+              <div class="ch-val">Amay Passi</div>
+            </div>
+            <a class="btn press" href="https://www.linkedin.com/in/amay-passi-950382156" target="_blank" rel="noopener" style="min-height:44px;padding:0 14px;font-size:14px">Profile</a>
+          </div>
+        </div>
+
+        <div class="composer">
+          <p class="kicker">Quick Message Builder</p>
+          <h2 style="font-size:24px;margin-top:10px">Draft an intro in 15 seconds</h2>
+          <p class="muted" style="font-size:14px;margin-top:6px">Opens your email or WhatsApp pre-filled — no forms lost in a void.</p>
+          <div class="field">
+            <label for="msgTopic">Topic</label>
+            <select id="msgTopic">
+              <option value="Role / Opportunity">Senior Data Analyst or AI-Builder Role</option>
+              <option value="Project Walkthrough">10-Minute Project &amp; Demo Walkthrough</option>
+              <option value="APTO Lab Access">APTO Lab Access Request</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msgBody">Note</label>
+            <textarea id="msgBody" placeholder="Hi Amay, I saw your portfolio and would love to chat about..."></textarea>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+            <button type="button" class="btn pri press" id="sendEmailBtn">Open in Email</button>
+            <button type="button" class="btn press" id="sendWaBtn">Open in WhatsApp</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <div class="wrap">
+    <footer class="site-footer">
+      <span>Amay Passi · Senior Data Analyst · Barcelona</span>
+      <span>Swiss Signal Redesign Preview · All demos run on invented data.</span>
+    </footer>
+  </div>
+
+  <!-- FLOATING LIQUID-GLASS CONTACT DOCK (WhatsApp, LinkedIn, Email only) -->
+  <nav class="dock" aria-label="Quick Contact">
+    <a class="wa press" href="https://wa.me/34669634420" target="_blank" rel="noopener" aria-label="WhatsApp Amay on +34 669 634 420">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+      <span class="num">+34 669 634 420</span>
+    </a>
+    <a class="li press" href="https://www.linkedin.com/in/amay-passi-950382156" target="_blank" rel="noopener" aria-label="Amay Passi on LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
+      <span class="num">LinkedIn</span>
+    </a>
+    <a class="em press" href="mailto:amaypassi@gmail.com" aria-label="Email Amay at amaypassi@gmail.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="2" y="5" width="20" height="14"/><path d="m2 7 10 7L22 7"/></svg>
+      <span class="num">amaypassi@gmail.com</span>
+    </a>
+  </nav>
+</div>
+
+<script>
+(function() {
+  var $ = function(id) { return document.getElementById(id); };
+  var siteRoot = $('siteRoot');
+
+  /* ===== PAGE ROUTING ===== */
+  var pages = ['home', 'about', 'work', 'cv', 'lab', 'contact'];
+  function goPage(name, skillIdx) {
+    if (pages.indexOf(name) === -1) name = 'home';
+    pages.forEach(function(p) {
+      var el = $('page-' + p);
+      if (el) el.classList.toggle('active', p === name);
+    });
+    document.querySelectorAll('[data-go]').forEach(function(btn) {
+      if (btn.closest('#desktopNav') || btn.closest('#previewBarBtns') || btn.closest('#mobileDrawer')) {
+        var isCur = btn.getAttribute('data-go') === name;
+        btn.classList.toggle('active', isCur);
+        if (isCur) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      }
+    });
+    $('mobileDrawer').classList.remove('open');
+    $('menuToggle').setAttribute('aria-expanded', 'false');
+    if (name === 'work' && typeof skillIdx === 'number' && !isNaN(skillIdx)) {
+      showSkill(skillIdx);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', function(e) {
+    var t = e.target.closest('[data-go]');
+    if (!t) return;
+    var target = t.getAttribute('data-go');
+    var sk = t.getAttribute('data-skill');
+    goPage(target, sk !== null ? parseInt(sk, 10) : undefined);
+  });
+
+  $('menuToggle').addEventListener('click', function() {
+    var open = $('mobileDrawer').classList.toggle('open');
+    this.setAttribute('aria-expanded', String(open));
+  });
+
+  /* ===== THEME TOGGLE ===== */
+  var themeBtn = $('themeBtn');
+  themeBtn.addEventListener('click', function() {
+    var next = siteRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+    siteRoot.dataset.theme = next;
+    themeBtn.textContent = next === 'dark' ? 'Day' : 'Dark';
+    themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
+  });
+
+  /* ===== HELPER: PILLS ===== */
+  function pills(el, items, cur, on) {
+    el.innerHTML = '';
+    items.forEach(function(it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill press';
+      b.textContent = it.label;
+      b.setAttribute('aria-pressed', String(it.key === cur));
+      b.addEventListener('click', function() { on(it.key); });
+      el.appendChild(b);
+    });
+  }
+  function sg(n) { return n === 0 ? '0' : (n > 0 ? '+' : '−') + Math.abs(n); }
+
+  /* ===== WORK PAGE: 7 SKILL TABS (WCAG 2.2 keyboard accessible) ===== */
+  var panels = [].slice.call(document.querySelectorAll('#skillPanels .panel'));
+  var tabs = $('skillTabs');
+  function showSkill(i, focusTab) {
+    panels.forEach(function(p, j) { p.hidden = j !== i; });
+    [].forEach.call(tabs.children, function(t, j) {
+      t.setAttribute('aria-selected', String(j === i));
+      t.tabIndex = j === i ? 0 : -1;
+    });
+    if (focusTab && tabs.children[i]) tabs.children[i].focus();
+  }
+  panels.forEach(function(p, i) {
+    var pid = 'skill-panel-' + i;
+    p.id = pid;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab press';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', pid);
+    b.innerHTML = '<span class="n">0' + (i + 1) + '</span><span></span>';
+    b.lastChild.textContent = p.getAttribute('data-tab');
+    b.addEventListener('click', function() { showSkill(i); });
+    b.addEventListener('keydown', function(e) {
+      var n = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % panels.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + panels.length) % panels.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = panels.length - 1;
+      if (n > -1) { e.preventDefault(); showSkill(n, true); }
+    });
+    tabs.appendChild(b);
+  });
+
+  /* DEMO 1: LOCATION RULE */
+  var S = {
+    claims: { label: 'Claims platform', hubs: { 'Lisbon': 'primary hub', 'Kraków': 'secondary hub', 'Pune': 'support hub' } },
+    data: { label: 'Data warehouse', hubs: { 'Kraków': 'primary hub', 'Manila': 'secondary hub' } },
+    desk: { label: 'Workplace support', hubs: null }
+  };
+  var K = {
+    cloud: { label: 'Cloud engineer', m: { 'Lisbon': '1st preferred', 'Kraków': '2nd preferred' } },
+    dataeng: { label: 'Data engineer', m: { 'Kraków': '1st preferred', 'Pune': 'support' } },
+    analyst: { label: 'Service desk analyst', m: { 'Manila': '1st preferred' } }
+  };
+  var loc = { s: 'claims', k: 'cloud' };
+  function locDraw() {
+    pills($('locServices'), Object.keys(S).map(function(k) { return { key: k, label: S[k].label }; }), loc.s, function(k) { loc.s = k; locDraw(); });
+    pills($('locSkills'), Object.keys(K).map(function(k) { return { key: k, label: K[k].label }; }), loc.k, function(k) { loc.k = k; locDraw(); });
+    var hubs = S[loc.s].hubs, m = K[loc.k].m, head, note, rows = [];
+    if (!hubs) {
+      head = 'This service has no location rule, so the suggestion follows the skill.';
+      rows = Object.keys(m).map(function(c) { return [c, m[c] + ' for the skill']; });
+      note = 'The requester can still choose another location with a reason.';
+    } else {
+      var sh = Object.keys(hubs).filter(function(c) { return m[c]; });
+      if (sh.length) {
+        head = 'Suggested: where the service and the skill agree.';
+        rows = sh.map(function(c) { return [c, hubs[c] + ' for the service, ' + m[c] + ' for the skill']; });
+        var left = Object.keys(hubs).filter(function(c) { return !m[c]; });
+        note = left.length ? 'Left out: ' + left.join(', ') + '. The service runs there, but the skill is not mandated there.' : 'Every service location is also mandated for this skill.';
+      } else {
+        head = 'No shared location. The form shows both lists and asks for a reason.';
+        rows = Object.keys(hubs).map(function(c) { return [c, hubs[c] + ' for the service']; })
+          .concat(Object.keys(m).map(function(c) { return [c, m[c] + ' for the skill']; }));
+        note = 'A reason is required before the request can be submitted.';
+      }
+    }
+    var o = $('locOut'); o.innerHTML = '';
+    var p = document.createElement('p'); p.className = 'big'; p.style.marginBottom = '10px'; p.textContent = head; o.appendChild(p);
+    rows.forEach(function(r) {
+      var d = document.createElement('div'); d.className = 'row-item';
+      var b = document.createElement('b'); b.textContent = r[0];
+      var sp = document.createElement('span'); sp.textContent = r[1];
+      d.appendChild(b); d.appendChild(sp); o.appendChild(d);
+    });
+    var n = document.createElement('p'); n.className = 'muted'; n.style.marginTop = '10px'; n.style.fontSize = '14px'; n.textContent = note; o.appendChild(n);
+  }
+
+  /* DEMO 2: WATERFALL */
+  var D = [
+    { k: 'demand', name: 'New demand', short: 'Demand', d: 64 },
+    { k: 'gains', name: 'Productivity gains', short: 'Gains', d: -38 },
+    { k: 'moves', name: 'Transfers', short: 'Moves', d: -12 },
+    { k: 'temp', name: 'Temporary effects', short: 'Temp', d: 9 }
+  ];
+  var off = {}, base = 1200, floor = 1120, sc = 1.15;
+  function brDraw() {
+    var bars = [{ n: 'Start', v: base.toLocaleString('en-US'), h: (base - floor) * sc, mb: 0, c: 'var(--ink)' }], cur = base;
+    D.forEach(function(d) {
+      if (off[d.k]) {
+        bars.push({ n: d.short, v: 'off', h: 4, mb: (cur - floor) * sc, c: 'var(--line)' });
+      } else {
+        var nx = cur + d.d;
+        bars.push({ n: d.short, v: sg(d.d), h: Math.abs(d.d) * sc, mb: (Math.min(cur, nx) - floor) * sc, c: d.d > 0 ? 'var(--accent)' : 'var(--muted)' });
+        cur = nx;
+      }
+    });
+    bars.push({ n: 'Latest', v: cur.toLocaleString('en-US'), h: (cur - floor) * sc, mb: 0, c: 'var(--ink)' });
+    var ch = $('brChart'), nm = $('brNames');
+    if (!ch.children.length) {
+      bars.forEach(function() {
+        var c = document.createElement('div'); c.className = 'wf-col';
+        c.innerHTML = '<div class="wf-val"></div><div class="wf-bar"></div>';
+        ch.appendChild(c); nm.appendChild(document.createElement('div'));
+      });
+    }
+    bars.forEach(function(b, i) {
+      var c = ch.children[i]; c.firstChild.textContent = b.v;
+      var e = c.lastChild; e.style.height = Math.round(b.h) + 'px'; e.style.marginBottom = Math.round(b.mb) + 'px'; e.style.background = b.c;
+      nm.children[i].textContent = b.n;
+    });
+    var net = cur - base;
+    $('brSum').textContent = 'Baseline ' + base.toLocaleString('en-US') + ' · Latest ' + cur.toLocaleString('en-US') + ' · Net change ' + sg(net) + '.';
+    var ck = $('brChecks');
+    if (!ck.children.length) {
+      D.forEach(function(d) {
+        var l = document.createElement('label');
+        var inp = document.createElement('input'); inp.type = 'checkbox'; inp.checked = true;
+        inp.addEventListener('change', function() { off[d.k] = !inp.checked; brDraw(); });
+        var sp = document.createElement('span'); sp.textContent = d.name + ' (' + sg(d.d) + ')';
+        l.appendChild(inp); l.appendChild(sp); ck.appendChild(l);
+      });
+    }
+  }
+
+  /* DEMO 3: REORG */
+  var reMode = 'old';
+  var RE = {
+    old: {
+      heads: ['Unit', 'Before', 'After', 'Reported change'],
+      rows: [['Apps', '40', '29', '−11'], ['Platform', '30', '0', '−30'], ['Cloud', '0', '30', '+30'], ['Support', '30', '42', '+12']],
+      foot: ['Total', '100', '101', '+1'],
+      note: 'The standard report claims the reorganisation added one person. Moving people cannot change a total.'
+    },
+    new: {
+      heads: ['Unit', 'Plan before', 'Restated plan', 'What happened'],
+      rows: [['Apps', '40', '30', '10 people moved to Support'], ['Platform', '30', '0', 'Renamed to Cloud'], ['Cloud', '0', '30', 'Takes over Platform’s plan'], ['Support', '30', '40', 'Received 10 people from Apps']],
+      foot: ['Total', '100', '100', 'Totals reconcile'],
+      note: 'Following each person isolates one rename and one real transfer. The stray +1 was two joiners and one leaver.'
+    }
+  };
+  function reDraw() {
+    pills($('reTabs'), [{ key: 'old', label: 'Standard report' }, { key: 'new', label: 'My person-level method' }], reMode, function(k) { reMode = k; reDraw(); });
+    var r = RE[reMode], t = $('reTable'); t.innerHTML = '';
+    var th = t.createTHead().insertRow(); r.heads.forEach(function(h) { var c = document.createElement('th'); c.textContent = h; th.appendChild(c); });
+    var tb = t.createTBody(); r.rows.forEach(function(row) { var tr = tb.insertRow(); row.forEach(function(v, i) { var c = document.createElement(i ? 'td' : 'th'); c.textContent = v; tr.appendChild(c); }); });
+    var tf = t.createTFoot().insertRow(); r.foot.forEach(function(v, i) { var c = document.createElement(i ? 'td' : 'th'); c.textContent = v; tf.appendChild(c); });
+    $('reNote').textContent = r.note;
+  }
+
+  /* DEMO 4: PIPELINE */
+  var pl = { s: 'clean', ran: false };
+  var PN = { clean: 'Normal month', idchange: 'Some IDs changed', lost: 'Edits cannot be matched' };
+  function plDraw() {
+    pills($('plScen'), Object.keys(PN).map(function(k) { return { key: k, label: PN[k] }; }), pl.s, function(k) { pl.s = k; pl.ran = false; plDraw(); });
+    var o = $('plOut'); o.innerHTML = '';
+    if (!pl.ran) { o.innerHTML = '<p class="muted" style="font-size:14px">Choose a month scenario above, then run the load.</p>'; return; }
+    var st = [
+      ['Back up current table', 'Snapshot saved before any write.', 'Done', 'g'],
+      ['Rebuild calculated columns', 'Joiners, leavers, and movers recalculated.', 'Done', 'g']
+    ], v = 'Load complete. New month is live with every advisor edit intact.';
+    if (pl.s === 'clean') {
+      st.push(['Restore manual edits', 'Every edit matched cleanly.', 'Done', 'g'], ['Check for lost edits', 'Zero edits at risk.', 'Done', 'g'], ['Load in one transaction', 'Committed and verified.', 'Done', 'g']);
+    } else if (pl.s === 'idchange') {
+      st.push(['Restore manual edits', '3 edits recovered via fallback person ID.', 'Recovered', ''], ['Check for lost edits', 'Zero edits at risk.', 'Done', 'g'], ['Load in one transaction', 'Committed and verified.', 'Done', 'g']);
+    } else {
+      st.push(['Restore manual edits', '2 edits have no matching key.', 'Flagged', ''], ['Check for lost edits', 'Loading now would erase 2 edits.', 'Stopped', 'k'], ['Load in one transaction', 'Skipped. Nothing was written.', 'Skipped', 'g']);
+      v = 'Load safely paused. Production table untouched until the 2 edits are resolved.';
+    }
+    st.forEach(function(s) {
+      var d = document.createElement('div'); d.className = 'status-row';
+      d.innerHTML = '<b>' + s[0] + '</b><span class="chip ' + s[3] + '">' + s[2] + '</span><small>' + s[1] + '</small>';
+      o.appendChild(d);
+    });
+    var p2 = document.createElement('p'); p2.className = 'big'; p2.style.marginTop = '14px'; p2.textContent = v; o.appendChild(p2);
+  }
+  $('plRun').addEventListener('click', function() { pl.ran = true; plDraw(); });
+
+  /* DEMO 5: PLANNING GRID */
+  var T = [['Engineering', 42, 45], ['Data', 18, 20], ['Design', 9, 9], ['Operations', 27, 25]];
+  var proj = T.map(function(t) { return t[2]; }), saved = proj.slice(), everSaved = false, plan = 100;
+  function grDraw() {
+    var t = $('grTable'); t.innerHTML = '';
+    var th = t.createTHead().insertRow(); ['Team', 'Today', 'Year-end projection', 'Change'].forEach(function(h) { var c = document.createElement('th'); c.textContent = h; th.appendChild(c); });
+    var tb = t.createTBody();
+    T.forEach(function(r, i) {
+      var tr = tb.insertRow();
+      var a = document.createElement('th'); a.textContent = r[0]; tr.appendChild(a);
+      tr.insertCell().textContent = r[1];
+      var c = tr.insertCell();
+      var w = document.createElement('div'); w.className = 'stepper';
+      var m = document.createElement('button'); m.type = 'button'; m.className = 'step-btn press'; m.textContent = '−';
+      m.addEventListener('click', function() { proj[i] = Math.max(0, proj[i] - 1); grDraw(); });
+      var sp = document.createElement('span'); sp.textContent = proj[i];
+      var p = document.createElement('button'); p.type = 'button'; p.className = 'step-btn press'; p.textContent = '+';
+      p.addEventListener('click', function() { proj[i]++; grDraw(); });
+      w.appendChild(m); w.appendChild(sp); w.appendChild(p); c.appendChild(w);
+      tr.insertCell().textContent = sg(proj[i] - r[1]);
+    });
+    var ta = T.reduce(function(a, r) { return a + r[1]; }, 0), tp = proj.reduce(function(a, b) { return a + b; }, 0);
+    var tf = t.createTFoot().insertRow();
+    var f = document.createElement('th'); f.textContent = 'Total'; tf.appendChild(f);
+    tf.insertCell().textContent = ta; tf.insertCell().textContent = tp; tf.insertCell().textContent = sg(tp - ta);
+    var g = tp - plan;
+    $('grPlan').textContent = 'Projected ' + tp + ' vs plan ' + plan + ': ' + (g === 0 ? 'on plan.' : Math.abs(g) + (g > 0 ? ' over plan.' : ' under plan.'));
+    var u = proj.filter(function(v, i) { return v !== saved[i]; }).length;
+    $('grNote').textContent = u ? u + (u === 1 ? ' unsaved change.' : ' unsaved changes.') : (everSaved ? 'Saved to database. All stakeholders now see these numbers.' : 'No changes since last snapshot.');
+  }
+  $('grSave').addEventListener('click', function() { saved = proj.slice(); everSaved = true; grDraw(); });
+
+  /* DEMO 6: AI DASHBOARD REVIEWER */
+  var RV = {
+    sales: {
+      label: 'Sales dashboard',
+      rows: [['Colours match theme', 'Pass', ''], ['One font family throughout', 'Pass', ''], ['Every page has a title', 'Pass', ''], ['Clear-all-filters button present', 'Fix', 'k'], ['Contact owner shown', 'Fix', 'k']],
+      v: 'Not yet certified: 2 items to fix. The review pinpoints the exact pages.'
+    },
+    ops: {
+      label: 'Operations dashboard',
+      rows: [['Colours match theme', 'Pass', ''], ['One font family throughout', 'Pass', ''], ['Every page has a title', 'Pass', ''], ['Clear-all-filters button present', 'Pass', ''], ['Contact owner shown', 'Pass', '']],
+      v: 'Silver badge awarded. A live data-model check unlocks Gold.'
+    }
+  };
+  var rv = 'sales';
+  function rvDraw() {
+    pills($('rvPick'), Object.keys(RV).map(function(k) { return { key: k, label: RV[k].label }; }), rv, function(k) { rv = k; rvDraw(); });
+    var o = $('rvOut'); o.innerHTML = '';
+    RV[rv].rows.forEach(function(r) {
+      var d = document.createElement('div'); d.className = 'status-row';
+      d.innerHTML = '<span>' + r[0] + '</span><span class="chip ' + r[2] + '">' + r[1] + '</span>';
+      o.appendChild(d);
+    });
+    var p = document.createElement('p'); p.className = 'big'; p.style.marginTop = '14px'; p.textContent = RV[rv].v; o.appendChild(p);
+  }
+
+  /* DEMO 7: STORYBOARD REEL */
+  var scenes = [
+    { tag: 'Scene 01 / 06 · 0:00–0:05', head: 'Hiring approvals lived in forms, spreadsheets, and inboxes.', sub: 'Five disconnected handoffs, manual chasing, and zero audit trail.', m: [] },
+    { tag: 'Scene 02 / 06 · 0:05–0:10', head: 'One TypeScript & React portal replaced all of it.', sub: 'A manager raises a clean hiring request in under two minutes.', m: [] },
+    { tag: 'Scene 03 / 06 · 0:10–0:17', head: 'It suggests where to hire automatically.', sub: 'Intersects service hubs (Lisbon, Kraków, Pune) with mandated skill locations — showing only where both agree.', m: [] },
+    { tag: 'Scene 04 / 06 · 0:17–0:23', head: 'Approvers decide. Everyone is told.', sub: 'One click stamps Request 0042 APPROVED, emails stakeholders, and archives the PDF.', m: [] },
+    { tag: 'Scene 05 / 06 · 0:23–0:29', head: 'Built in three months by one analyst directing AI agents.', sub: 'Briefed, steered, and tested end-to-end.', m: [['233', 'commits'], ['23', 'releases'], ['~70', 'approvers at launch']] },
+    { tag: 'Scene 06 / 06 · 0:29–0:33', head: 'Amay Passi — Data analyst. Builds with AI.', sub: 'Script, animation, and voiceover created entirely with AI.', m: [] }
+  ];
+  var scIdx = 0, reelTimer = null;
+  function drawScene(i) {
+    scIdx = i % scenes.length;
+    var s = scenes[scIdx];
+    $('reelTag').textContent = s.tag;
+    $('reelHead').textContent = s.head;
+    $('reelSub').textContent = s.sub;
+    $('reelCounter').textContent = '0' + (scIdx + 1) + ' / 0' + scenes.length;
+    $('reelBar').style.width = Math.round(((scIdx + 1) / scenes.length) * 100) + '%';
+    var rm = $('reelMetrics'); rm.innerHTML = '';
+    s.m.forEach(function(item) {
+      var d = document.createElement('div');
+      d.innerHTML = '<b>' + item[0] + '</b><span>' + item[1] + '</span>';
+      rm.appendChild(d);
+    });
+  }
+  $('reelNextBtn').addEventListener('click', function() {
+    clearInterval(reelTimer); reelTimer = null; $('reelPlayBtn').textContent = 'Play 30s sequence';
+    drawScene(scIdx + 1);
+  });
+  $('reelPlayBtn').addEventListener('click', function() {
+    if (reelTimer) {
+      clearInterval(reelTimer); reelTimer = null; this.textContent = 'Play 30s sequence'; return;
+    }
+    this.textContent = 'Pause sequence';
+    drawScene(0);
+    reelTimer = setInterval(function() {
+      if (scIdx >= scenes.length - 1) {
+        clearInterval(reelTimer); reelTimer = null; $('reelPlayBtn').textContent = 'Play again';
+      } else {
+        drawScene(scIdx + 1);
+      }
+    }, 3200);
+  });
+
+  /* ===== CV FILTERS & COPY ===== */
+  document.querySelectorAll('#cvFilters button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var cat = btn.getAttribute('data-cv');
+      document.querySelectorAll('#cvFilters button').forEach(function(b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      document.querySelectorAll('#cvList .cv-item').forEach(function(li) {
+        li.hidden = cat !== 'all' && li.getAttribute('data-cat') !== cat;
+      });
+    });
+  });
+  $('copyCvBtn').addEventListener('click', function() {
+    var txt = 'Amay Passi — Senior Data Analyst, Allianz Technology (Barcelona)\n• 3+ years enterprise analytics, 10+ Power BI dashboards, 20+ global HRBPs on SQL write-back workforce planning tool\n• Shipped TypeScript & React hiring-approval portal in 3 months (~70 approvers, 233 commits) by directing AI coding agents\n• MSc Business Intelligence & Smart Services, Maastricht University\n• Contact: amaypassi@gmail.com | +34 669 634 420';
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function(){});
+    var old = this.textContent;
+    this.textContent = 'Copied to clipboard';
+    var self = this;
+    setTimeout(function() { self.textContent = old; }, 2000);
+  });
+
+  /* ===== CONTACT COMPOSER ===== */
+  $('sendEmailBtn').addEventListener('click', function() {
+    var subj = encodeURIComponent($('msgTopic').value + ' — amaypassi.com');
+    var body = encodeURIComponent($('msgBody').value || 'Hi Amay, I saw your portfolio and would love to connect.');
+    window.location.href = 'mailto:amaypassi@gmail.com?subject=' + subj + '&body=' + body;
+  });
+  $('sendWaBtn').addEventListener('click', function() {
+    var txt = encodeURIComponent('[' + $('msgTopic').value + '] ' + ($('msgBody').value || 'Hi Amay, I saw your portfolio and would love to connect.'));
+    window.open('https://wa.me/34669634420?text=' + txt, '_blank', 'noopener');
+  });
+
+  /* INIT */
+  locDraw(); brDraw(); reDraw(); plDraw(); grDraw(); rvDraw(); drawScene(0); showSkill(0);
+})();
+</script>
+</body>
+</html>
