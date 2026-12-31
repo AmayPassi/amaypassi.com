@@ -1,10 +1,10 @@
 /* Swiss Signal: black + white, signal red accent. Flat, grid-led, no gradients. */
-:root{color-scheme:light;--bg:#FFFFFF;--ink:#0A0A0A;--muted:#4D4D4D;--tint:#F4F4F4;--card:#FFFFFF;--line:#D9D9D9;--accent:#E30613;--on-accent:#FFFFFF;--inv-bg:#0A0A0A;--inv-ink:#FFFFFF;--soft:#E8E8E8;--glass:rgba(255,255,255,.72);--glass-line:rgba(10,10,10,.14);
+:root{color-scheme:light;--bg:#FBF7EF;--ink:#232323;--muted:#4D4D4D;--tint:#F4F4F4;--card:#FFFFFF;--line:#D9D9D9;--accent:#E30613;--on-accent:#FFFFFF;--inv-bg:#0A0A0A;--inv-ink:#FFFFFF;--soft:#E8E8E8;--glass:rgba(255,255,255,.72);--glass-line:rgba(10,10,10,.14);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0A0A0A;--ink:#FFFFFF;--muted:#B8B8B8;--tint:#161616;--card:#1C1C1C;--line:#333333;--accent:#FF4D42;--on-accent:#0A0A0A;--inv-bg:#FFFFFF;--inv-ink:#0A0A0A;--soft:#2A2A2A;--glass:rgba(18,18,18,.68);--glass-line:rgba(255,255,255,.18)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14161A;--ink:#F2EFE9;--muted:#B8B8B8;--tint:#161616;--card:#1C1C1C;--line:#333333;--accent:#FF4D42;--on-accent:#0A0A0A;--inv-bg:#FFFFFF;--inv-ink:#0A0A0A;--soft:#2A2A2A;--glass:rgba(18,18,18,.68);--glass-line:rgba(255,255,255,.18)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,'Helvetica Neue',Helvetica,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:radial-gradient(700px 480px at 10% 5%,rgba(227,6,19,.13),transparent 60%),radial-gradient(850px 560px at 88% 12%,rgba(70,120,160,.17),transparent 62%),radial-gradient(750px 540px at 50% 95%,rgba(190,160,110,.19),transparent 60%),linear-gradient(160deg,#FBF7EF,#EFE9DC);background-attachment:fixed;color:var(--ink);font:400 17px/1.55 Inter,'Helvetica Neue',Helvetica,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
 h1,h2,h3,.disp{font-family:Inter,'Helvetica Neue',Helvetica,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:700;letter-spacing:-0.03em;margin:0}
 p{margin:0}
 a{color:inherit}
@@ -155,3 +155,11 @@ footer{padding-block:28px 96px;color:var(--muted);font-size:15px;display:flex;fl
 @media (max-width:520px){#grTable th:nth-child(4),#grTable td:nth-child(4){display:none}}
 @media (min-width:521px){.stepper{gap:10px}.stepper span{min-width:30px}}
 @media (max-width:520px){#grTable{font-size:15px}#grTable th,#grTable td{padding-right:4px}.stepper{gap:4px}.stepper span{min-width:22px}}
+
+:root[data-theme="dark"] body{background:radial-gradient(700px 480px at 10% 5%,rgba(255,77,66,.15),transparent 60%),radial-gradient(850px 560px at 88% 12%,rgba(60,90,140,.27),transparent 62%),radial-gradient(750px 540px at 50% 95%,rgba(140,110,70,.19),transparent 60%),linear-gradient(160deg,#1A1C22,#111318);background-attachment:fixed}
+.theme-toggle{position:relative;width:76px;height:40px;min-height:40px;padding:0;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(0,0,0,.14);font-size:0;overflow:hidden}
+.theme-toggle::before{content:"☀  ☾";position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;font-size:15px;color:var(--muted)}
+.theme-toggle::after{content:"";position:absolute;top:3px;left:3px;width:34px;height:32px;border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 #fff;transition:transform 320ms cubic-bezier(.23,1,.32,1)}
+:root[data-theme="dark"] .theme-toggle::after{transform:translateX(36px);background:linear-gradient(145deg,rgba(70,76,90,.95),rgba(30,33,42,.75))}
+.theme-toggle:hover{border-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.theme-toggle::after{transition:none}}
