@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amay Passi – data analyst who builds with AI</title>
+<meta name="description" content="Amay Passi is a senior data analyst in Barcelona who builds working software with AI. Seven skills, each with a demo you can try.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/reel.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand disp" href="#top"><span class="dot" aria-hidden="true"></span>Amay Passi</a>
+<nav class="links" aria-label="Sections">
+<a class="opt" href="#skills">Skills and demos</a>
+<a class="opt" href="#story">Experience</a>
+<a class="btn dark press" href="#contact">Get in touch</a>
+</nav>
+</header>
+
+<main id="top">
+<div class="hero">
+<div class="pic"><div class="portrait"><img src="assets/portrait.jpg" alt="Portrait of Amay Passi in a suit, standing in an office with a city skyline behind him" width="308" height="385"></div></div>
+<div>
+<h1>I’m a data analyst who builds working software with AI.</h1>
+<p class="lead">Senior Data Analyst at Allianz Technology in Barcelona. I don’t come from a software engineering background. I find the problem in the data, then direct AI coding agents to build the fix. Everything below is a working demo you can try.</p>
+<div class="cta"><a class="btn pri press" href="#skills">Try a demo</a><a class="btn press" href="#story">See my experience</a></div>
+</div>
+</div>
+
+<div class="facts" aria-label="Key facts">
+<div><b>3+ years</b><span>of analytics in a global enterprise</span></div>
+<div><b>10+</b><span>Power BI dashboards delivered</span></div>
+<div><b>20+</b><span>HR business partners planning in a tool I built</span></div>
+<div><b>3 months</b><span>from first commit to a live approval portal</span></div>
+</div>
+
+<section id="skills">
+<h2 class="sec-h">Seven skills, each with something you can try.</h2>
+<p class="sec-p">Pick a skill. Each demo is modelled on a real project of mine and runs on invented data.</p>
+<div class="explorer">
+<div class="tabs" role="tablist" aria-label="Skills" id="tabs"></div>
+<div id="panels">
+
+<div class="panel" role="tabpanel" data-tab="Building software with AI agents">
+<h3>A hiring-approval portal, live in three months</h3>
+<p class="claim">I can take a business process from a sketch to software people use every day, by briefing, steering and testing AI coding agents.</p>
+<p class="ctx">The real project replaced forms and email chains for hiring approvals. It went live with about 70 approvers after 233 commits and 23 releases. The agents wrote the code. I wrote the briefs, made every product decision and tested every change.</p>
+<div class="demo">
+<p class="demo-h">How one feature was built</p>
+<ol class="log">
+<li><span class="who me">Me</span><span>The brief: suggest hiring locations from two sets of rules, and explain the suggestion.</span></li>
+<li><span class="who ai">AI</span><span>Built the form section, the rule engine and its tests.</span></li>
+<li><span class="who me">Me</span><span>The decision: show only locations both rule sets agree on, and ask for a reason otherwise.</span></li>
+<li><span class="who me">Me</span><span>Tested it as two different users before it shipped.</span></li>
+</ol>
+</div>
+<div class="demo">
+<p class="demo-h">Try the finished rule</p>
+<p class="lab">Service</p><div class="pills" id="locServices"></div>
+<p class="lab">Skill being hired</p><div class="pills" id="locSkills"></div>
+<div id="locOut" aria-live="polite"></div>
+</div>
+<p class="tools">Built with Claude Code, in TypeScript and React, hosted on Azure with single sign-on.</p>
+</div>
+
+<div class="panel" role="tabpanel" data-tab="Data visualisation" hidden>
+<h3>Where did the headcount go?</h3>
+<p class="claim">I turn a confusing total into a picture a leadership team can read in seconds.</p>
+<p class="ctx">The real chart runs monthly in Power BI and attributes every change in headcount to a cause. While building it I found people being counted twice, and fixed it so the chart reconciles to zero.</p>
+<div class="demo">
+<p class="big" id="brSum" aria-live="polite"></p>
+<div class="chart" id="brChart" style="margin-top:14px" role="img" aria-label="Waterfall chart from baseline headcount to the latest month"></div>
+<div class="names" id="brNames" aria-hidden="true"></div>
+<div class="checks" id="brChecks"></div>
+</div>
+<p class="tools">The real version uses Power BI, DAX and SQL.</p>
+</div>
+
+<div class="panel" role="tabpanel" data-tab="Analytical problem-solving" hidden>
+<h3>Catching a number that could not be true</h3>
+<p class="claim">I question numbers that look plausible, find out why they are wrong, and design a better method.</p>
+<p class="ctx">After a reorganisation, the standard report showed staff appearing from nowhere. Moving people cannot change a total, so I rebuilt the method to follow each person instead of subtracting team totals. It is a prototype, still waiting for data to prove it at scale.</p>
+<div class="demo">
+<div class="pills" id="reTabs"></div>
+<div class="scroll"><table id="reTable"></table></div>
+<p class="big" id="reNote" style="margin-top:14px" aria-live="polite"></p>
+</div>
+<p class="tools">The real version is a Python notebook built with Claude Code.</p>
+</div>
+
+<div class="panel" role="tabpanel" data-tab="Reliable data pipelines" hidden>
+<h3>A month-end load that cannot lose anyone’s work</h3>
+<p class="claim">I build data processes that fail safely, so a bad month stops the load instead of corrupting the numbers.</p>
+<p class="ctx">The real pipeline turns HR extracts into reporting tables every month, and carries forward the edits advisors type into the report. It backs up first and refuses to load if a single edit would be lost.</p>
+<div class="demo">
+<p class="lab">What kind of month was it?</p><div class="pills" id="plScen"></div>
+<button class="btn dark press" id="plRun" type="button">Run the monthly load</button>
+<div id="plOut" style="margin-top:16px" aria-live="polite"></div>
+</div>
+<p class="tools">The real version uses Python and SQL on Azure, built with Claude Code.</p>
+</div>
+
+<div class="panel" role="tabpanel" data-tab="Power BI and SQL planning tools" hidden>
+<h3>Planning inside the report</h3>
+<p class="claim">I build Power BI tools people type into, not just look at.</p>
+<p class="ctx">My workforce planning tool lets 20+ HR business partners worldwide submit and track three-year forecasts. A later page lets advisors project year-end headcount, with every edit saved straight to the database.</p>
+<div class="demo">
+<div class="scroll"><table id="grTable"></table></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px">
+<button class="btn pri press" id="grSave" type="button">Save to the database</button>
+<p class="big" id="grPlan" aria-live="polite"></p>
+</div>
+<p class="muted" id="grNote" style="margin-top:8px" aria-live="polite"></p>
+</div>
+<p class="tools">The real versions use Power BI, DAX, SQL, Power Automate and a write-back visual.</p>
+</div>
+
+<div class="panel" role="tabpanel" data-tab="Building AI tools for a team" hidden>
+<h3>An AI reviewer for dashboards</h3>
+<p class="claim">I package my own expertise as a tool an AI agent can run, so the whole team gets the same review every time.</p>
+<p class="ctx">I wrote a Claude Code skill that checks a Power BI dashboard against design and data-model checklists, then writes the review and awards a badge.</p>
+<div class="demo">
+<p class="lab">Choose a dashboard to review</p><div class="pills" id="rvPick"></div>
+<div id="rvOut" aria-live="polite"></div>
+</div>
+<p class="tools">The real version is a Claude Code skill with Python report scripts.</p>
+</div>
+
+<div class="panel" role="tabpanel" data-tab="AI video and storytelling" hidden>
+<h3>A product reel made with AI</h3>
+<p class="claim">Give me a concept and I can turn it into a short video using AI alone: the script, the animation and the voiceover.</p>
+<p class="ctx">This 30-second reel explains the approval portal. Nothing was filmed and nothing was edited by hand.</p>
+<div style="margin-top:20px"><div class="reel" id="reel" role="group" aria-label="Thirty-second reel about the hiring-approval portal">
+<div class="rl-stage" aria-hidden="true">
+<div class="rl-poster"><div class="rl-h" style="font-size:72px;line-height:74px;max-width:900px">A hiring-approval portal, in 30 seconds.</div><div style="font-size:28px;line-height:38px;color:#C9C9D1;max-width:820px">Script, animation and voiceover made with AI. No camera and no editing suite.</div></div>
+
+<div class="sc" style="--t:0s;--d:5.2s">
+<div class="rl-chip in" style="--t:.3s;left:150px;top:96px;width:220px;height:120px;background:#3F3F46;transform:rotate(-6deg)">Form</div>
+<div class="rl-chip in" style="--t:.6s;left:470px;top:70px;width:240px;height:120px;background:#3F3F46">Spreadsheet</div>
+<div class="rl-chip in" style="--t:.9s;left:820px;top:104px;width:220px;height:120px;background:#3F3F46">Email chain</div>
+<div class="rl-chip in" style="--t:1.2s;left:300px;top:246px;width:220px;height:110px;background:#3F3F46">Reminder</div>
+<div class="rl-chip in" style="--t:1.5s;left:660px;top:256px;width:260px;height:110px;background:#3F3F46">Another email</div>
+<div class="rl-cap rl-h in" style="--t:1.1s;top:440px">Hiring approvals lived in forms, spreadsheets and inboxes.</div>
+</div>
+
+<div class="sc" style="--t:5.2s;--d:5.4s">
+<div class="in" style="--t:5.5s;position:absolute;left:96px;top:90px;width:560px;height:430px;border-radius:20px;background:#FFFFFF;padding:36px;box-sizing:border-box">
+<div style="height:20px;width:260px;border-radius:10px;background:#18181B"></div>
+<div class="grow" style="--t:6.2s;margin-top:34px;height:52px;border-radius:12px;border:2px solid #D4D4D8;box-sizing:border-box"></div>
+<div class="grow" style="--t:6.7s;margin-top:18px;height:52px;border-radius:12px;border:2px solid #D4D4D8;box-sizing:border-box"></div>
+<div class="grow" style="--t:7.2s;margin-top:18px;height:52px;border-radius:12px;border:2px solid #18181B;background:#FFF4D1;box-sizing:border-box"></div>
+<div class="in" style="--t:8s;margin-top:30px;height:52px;width:200px;border-radius:12px;background:#F4B41A;color:#18181B;font-weight:600;font-size:24px;display:flex;align-items:center;justify-content:center">Submit</div>
+</div>
+<div class="rl-h in" style="--t:5.9s;position:absolute;left:730px;top:150px;width:470px;font-size:58px;line-height:64px">One portal replaced all of it.</div>
+<div class="in" style="--t:7.4s;position:absolute;left:730px;top:370px;width:470px;font-size:30px;line-height:40px;color:#C9C9D1">A manager raises a request in minutes.</div>
+</div>
+
+<div class="sc" style="--t:10.6s;--d:6.6s">
+<div class="rl-h in" style="--t:10.9s;position:absolute;left:96px;top:70px;font-size:54px;line-height:60px">It suggests where to hire.</div>
+<div class="in" style="--t:11.6s;position:absolute;left:96px;top:190px;font-size:26px;color:#C9C9D1">Where the service runs</div>
+<div class="rl-chip in" style="--t:11.9s;left:96px;top:240px;width:230px;height:80px;background:#3F3F46">Lisbon</div>
+<div class="rl-chip in" style="--t:12.1s;left:346px;top:240px;width:230px;height:80px;background:#3F3F46">Kraków</div>
+<div class="rl-chip in dimwrap" style="--t:12.3s;left:596px;top:240px;width:230px;height:80px;background:#3F3F46"><span class="dim" style="--t:14.2s">Pune</span></div>
+<div class="in" style="--t:12.8s;position:absolute;left:96px;top:360px;font-size:26px;color:#C9C9D1">Where the skill is needed</div>
+<div class="rl-chip in" style="--t:13.1s;left:96px;top:410px;width:230px;height:80px;background:#3F3F46">Lisbon</div>
+<div class="rl-chip in" style="--t:13.3s;left:346px;top:410px;width:230px;height:80px;background:#3F3F46">Kraków</div>
+<div class="in" style="--t:14.4s;position:absolute;left:96px;top:540px;font-size:26px;color:#C9C9D1">Suggested</div>
+<div class="rl-chip in" style="--t:14.6s;left:96px;top:590px;width:230px;height:80px;background:#F4B41A;color:#18181B">Lisbon</div>
+<div class="rl-chip in" style="--t:14.8s;left:346px;top:590px;width:230px;height:80px;background:#F4B41A;color:#18181B">Kraków</div>
+<div class="in" style="--t:15s;position:absolute;left:620px;top:604px;width:560px;font-size:28px;line-height:36px;color:#C9C9D1">Only the locations both agree on.</div>
+</div>
+
+<div class="sc" style="--t:17.2s;--d:6s">
+<div class="in" style="--t:17.5s;position:absolute;left:96px;top:110px;width:480px;height:300px;border-radius:20px;background:#FFFFFF;color:#18181B;padding:36px;box-sizing:border-box">
+<div style="font-weight:600;font-size:30px">Request 0042</div>
+<div style="margin-top:22px;height:14px;width:320px;border-radius:7px;background:#D4D4D8"></div>
+<div style="margin-top:14px;height:14px;width:260px;border-radius:7px;background:#D4D4D8"></div>
+<div style="margin-top:14px;height:14px;width:300px;border-radius:7px;background:#D4D4D8"></div>
+<div class="stamp" style="--t:18.9s;position:absolute;right:28px;bottom:30px;padding:10px 22px;border:5px solid #F4B41A;border-radius:12px;color:#B07A00;font-weight:700;font-size:34px;letter-spacing:.04em">APPROVED</div>
+</div>
+<div class="in" style="--t:20s;position:absolute;left:680px;top:150px;width:300px;height:200px;border-radius:20px;background:#3F3F46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:28px;font-weight:600"><svg width="84" height="60" viewBox="0 0 84 60"><rect x="2" y="2" width="80" height="56" rx="8" fill="none" stroke="#FFFFFF" stroke-width="4"/><path d="M4 6 L42 34 L80 6" fill="none" stroke="#FFFFFF" stroke-width="4"/></svg>Email sent</div>
+<div class="rl-chip in" style="--t:20.6s;left:1010px;top:200px;width:150px;height:100px;background:#F4B41A;color:#18181B">PDF</div>
+<div class="rl-cap rl-h in" style="--t:17.9s;top:480px">Approvers decide. Everyone is told.</div>
+</div>
+
+<div class="sc" style="--t:23.2s;--d:6s">
+<div class="rl-h in" style="--t:23.5s;position:absolute;left:96px;top:80px;width:1088px;font-size:52px;line-height:60px">Built in three months by one analyst directing AI coding agents.</div>
+<div class="in" style="--t:25s;position:absolute;left:96px;top:330px;width:330px"><div class="rl-h" style="font-size:120px;line-height:120px;color:#F4B41A">233</div><div style="font-size:28px;color:#C9C9D1;margin-top:8px">commits</div></div>
+<div class="in" style="--t:25.6s;position:absolute;left:470px;top:330px;width:330px"><div class="rl-h" style="font-size:120px;line-height:120px;color:#F4B41A">23</div><div style="font-size:28px;color:#C9C9D1;margin-top:8px">releases</div></div>
+<div class="in" style="--t:26.2s;position:absolute;left:800px;top:330px;width:400px"><div class="rl-h" style="font-size:120px;line-height:120px;color:#F4B41A">70</div><div style="font-size:28px;color:#C9C9D1;margin-top:8px">approvers at launch, roughly</div></div>
+</div>
+
+<div class="sc last" style="--t:29.2s;--d:3.8s">
+<div class="in" style="--t:29.5s;position:absolute;left:96px;top:230px;display:flex;align-items:center;gap:22px"><span style="width:34px;height:34px;border-radius:17px;background:#F4B41A"></span><span class="rl-h" style="font-size:96px;line-height:100px">Amay Passi</span></div>
+<div class="in" style="--t:30.1s;position:absolute;left:96px;top:370px;font-size:36px;color:#C9C9D1">Data analyst. Builds with AI.</div>
+<div class="in" style="--t:30.7s;position:absolute;left:96px;top:440px;font-size:30px;color:#F4B41A">Made entirely with AI.</div>
+</div>
+<div class="rl-bar"></div>
+</div>
+<button class="reel-btn" id="reelBtn" type="button"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1 L13 8 L1 15 Z" fill="#18181B"/></svg><span id="reelBtnText">Play the reel</span></button>
+</div>
+</div>
+<p class="tools">It plays here without sound. The same reel exists as a video file with an AI voiceover.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="story">
+<div class="story">
+<div>
+<h2 class="sec-h">Analyst first.</h2>
+<p class="me" style="margin-top:16px">I studied business, not computer science. My master’s thesis was a model that predicted US election outcomes, and I have worked with data ever since.</p>
+<p class="muted" style="margin-top:14px">At Allianz Technology I started with dashboards. When a dashboard exposed a broken process, I wanted to fix the process too. AI coding agents now let me build that fix myself, and my analyst’s habits keep it honest: test it, reconcile it, explain it plainly.</p>
+<p class="muted" style="margin-top:14px">I speak English and Hindi/Urdu fluently, with basic Spanish and German.</p>
+</div>
+<ol class="tl">
+<li><div class="when">2025 to present</div><h3>Senior Data Analyst, Allianz Technology, Barcelona</h3>
+<ul><li>Shipped a global workforce planning tool used by 20+ HR business partners, with automated approvals and live dashboards.</li><li>Delivered 10+ Power BI dashboards for senior stakeholders.</li><li>Built and deployed apps on Azure with Claude Code, including the hiring-approval portal.</li><li>Ran a global skills survey and built the dashboards that show each location its skill gaps.</li><li>Teach Power BI and GenAI Essentials, and mentor new colleagues.</li></ul></li>
+<li><div class="when">December 2022 to 2025</div><h3>Junior Data Analyst, Allianz Technology, Barcelona</h3>
+<ul><li>Built data pipelines that gave several departments one source of truth.</li><li>Set up data governance practices that improved data quality.</li><li>Automated workflows with Power Automate, Microsoft Lists and SharePoint.</li></ul></li>
+<li><div class="when">2021 to 2022</div><h3>MSc Business Intelligence and Smart Services, Maastricht University</h3></li>
+<li><div class="when">2018 to 2021</div><h3>BSc Business and Business Economics, Maastricht University</h3></li>
+<li><div class="when">2016 to 2018</div><h3>International Baccalaureate Diploma, Munich International School</h3></li>
+</ol>
+</div>
+</section>
+
+<section id="contact" style="padding-top:0">
+<div class="contact">
+<h2>Have a process that needs fixing, or a role in mind?</h2>
+<p style="max-width:36em;font-size:19px">I’m happy to walk you through any of these projects.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn dark press" href="mailto:amaypassi@gmail.com">amaypassi@gmail.com</a><a class="btn press" href="https://www.linkedin.com/in/amay-passi-950382156" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+</section>
+</main>
+
+<footer><span>Amay Passi, Barcelona</span><span>Every demo on this page runs on invented data.</span></footer>
+</div>
+
+<script src="js/site.js"></script>
+</body>
+</html>
