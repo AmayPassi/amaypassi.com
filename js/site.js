@@ -67,6 +67,19 @@ var reel=$('reel'),rt=null;
 function fitReel(){if(reel&&reel.clientWidth){reel.style.setProperty('--rs',reel.clientWidth/1280)}}
 if(reel){$('reelBtn').addEventListener('click',function(){reel.classList.remove('playing','ended');void reel.offsetWidth;reel.classList.add('playing');clearTimeout(rt);rt=setTimeout(function(){reel.classList.add('ended');$('reelBtnText').textContent='Play it again'},33200)});window.addEventListener('resize',fitReel);if(window.ResizeObserver){new ResizeObserver(fitReel).observe(reel)}}
 
+
+/* theme toggle: default day, visitor choice persists */
+var tt=$('themeToggle');
+function themeDraw(){var d=document.documentElement.dataset.theme==='dark';if(tt){tt.textContent=d?'Day':'Dark';tt.setAttribute('aria-pressed',String(d));tt.setAttribute('aria-label',d?'Switch to day mode':'Switch to dark mode')}}
+if(tt){tt.addEventListener('click',function(){var d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('theme',d)}catch(e){}themeDraw()});themeDraw()}
+/* button shine + magnetic pull (hover-capable, motion-safe only) */
+[].forEach.call(document.querySelectorAll('.btn'),function(b){var sh=document.createElement('span');sh.className='shine';sh.setAttribute('aria-hidden','true');b.appendChild(sh)});
+if(window.matchMedia&&matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches){
+[].forEach.call(document.querySelectorAll('.btn,.dock a'),function(el){
+el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;el.style.transform='translate('+(x*6)+'px,'+(y*4)+'px)'});
+el.addEventListener('mouseleave',function(){el.style.transform=''});
+});}
+
 panels.forEach(function(p,i){var n=(i+1)%panels.length;var nb=document.createElement('button');nb.type='button';nb.className='btn press';nb.style.marginTop='20px';nb.textContent=(n?'Next skill: ':'Back to the first skill: ')+panels[n].getAttribute('data-tab');nb.addEventListener('click',function(){show(n);var y=tabs.getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo(0,y)});p.appendChild(nb)});
 locDraw();brDraw();reDraw();plDraw();grDraw();rvDraw();show(0);
 })();

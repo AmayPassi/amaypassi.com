@@ -1,6 +1,6 @@
-.reel{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:20px;background:#18181B;color:#FFFFFF;container-type:inline-size}
-.rl-stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transform:scale(var(--rs,1));font-family:'DM Sans',system-ui,sans-serif}
-.rl-h{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;letter-spacing:-0.02em}
+.reel{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:0;background:#0A0A0A;color:#FFFFFF;container-type:inline-size}
+.rl-stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transform:scale(var(--rs,1));font-family:Inter,system-ui,sans-serif}
+.rl-h{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-0.02em}
 .sc{position:absolute;inset:0;opacity:0}
 .playing .sc{animation:rl-sc var(--d) linear var(--t) both}
 .playing .sc.last{animation:rl-last var(--d) linear var(--t) both}
@@ -20,7 +20,9 @@
 .rl-chip{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:14px;font-weight:600;font-size:26px}
 .rl-poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 96px;gap:20px}
 .playing .rl-poster{display:none}
-.rl-bar{position:absolute;left:0;bottom:0;height:6px;width:100%;background:#F4B41A;transform:scaleX(0);transform-origin:0 50%}
+.rl-bar{position:absolute;left:0;bottom:0;height:6px;width:100%;background:#E30613;transform:scaleX(0);transform-origin:0 50%}
 .playing .rl-bar{animation:rl-grow 33s linear 0s both}
-.reel-btn{position:absolute;z-index:2;border:0;border-radius:999px;background:#F4B41A;color:#18181B;font:600 16px/1 'DM Sans',system-ui,sans-serif;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;right:16px;bottom:20px}
+.reel-btn{position:absolute;z-index:2;border:0;border-radius:2px;background:#E30613;color:#FFFFFF;font:600 16px/1 Inter,system-ui,sans-serif;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;right:16px;bottom:20px}
 .reel.playing:not(.ended) .reel-btn{display:none}
+
+@media (prefers-reduced-motion:reduce){.playing .sc,.playing .in,.playing .grow,.playing .stamp,.playing .rl-bar{animation:none}.sc{opacity:0}.sc.last{opacity:1}.in,.stamp{opacity:1}}

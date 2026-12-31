@@ -19,15 +19,17 @@ Recruiters and senior AI or analytics managers. They should understand each proj
 - No empty boxes or placeholders on the page.
 - All demo data is invented. Keep it that way: no real names, emails, employee data or internal system names.
 - Use plain language. Avoid internal project names and jargon.
-- Keep it to one page with as few clicks as possible.
-- Show email and LinkedIn only. Do not add a phone number.
+- Keep the portfolio to one page with as few clicks as possible. The navigation also links to **Lab** (`/lab`), where Amay's tools and demos live; Lab entries link to the same destinations as the skills section.
+- Contact: email, LinkedIn, and WhatsApp/call on **+34 669 634 420**. Amay explicitly authorised publishing this number on the site for recruiters (2026-12-31) so they can message or call. Floating dock shows WhatsApp, LinkedIn and email only — no Instagram or Facebook (personal).
 
 ## Design rules
 
-- Fonts: Bricolage Grotesque for headings, DM Sans for text.
-- Colours: white ground, near-black text, and **one** signature colour, saffron `#F4B41A`. Do not add other accent colours.
+- Design: **Swiss Signal** (chosen by Amay 2026-12-31). Flat Swiss typography and grid: strong rules, uppercase micro-labels, square corners, generous spacing, no gradients, no emoji.
+- Fonts: Inter (Helvetica Neue fallback) for headings and text, tight letter-spacing on headings.
+- Colours: strict 2+1 palette — black `#0A0A0A` + white `#FFFFFF`, with signal red `#E30613` as the single accent (brighter `#FF4D42` in dark mode for legibility). No saffron, no other accent colours.
 - All colours are tokens at the top of `css/site.css`, with dark-mode values. Use the tokens; do not hard-code colours.
-- Rounded tiles (20 px radius), generous spacing, no gradients, no emoji.
+- Day mode is the default; visitors toggle day/dark in the header and the choice persists. Visitors do not choose colour schemes.
+- Buttons: modern but professional — hover-fill sweep, arrow slide, subtle shine, magnetic pull on hover-capable devices, tactile press. The floating contact dock is the one liquid-glass element, with labels expanding on hover. All motion respects `prefers-reduced-motion`.
 
 ## Motion rules
 
