@@ -172,3 +172,6 @@ footer{padding-block:28px 96px;color:var(--muted);font-size:15px;display:flex;fl
 :root[data-theme="dark"] .theme-toggle::after{transform:translateX(44px);background:radial-gradient(circle at 35% 30%,#4A505E,#2E333E 70%)}
 .theme-toggle::before{content:"☾";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:#555}
 :root[data-theme="dark"] .theme-toggle::before{content:"☀";right:auto;left:16px;color:#D8DCE6}
+.theme-toggle::before{color:#444!important;z-index:2}
+.theme-toggle::after{z-index:1}
+:root[data-theme="dark"] .theme-toggle::before{color:#E8ECF4!important}
