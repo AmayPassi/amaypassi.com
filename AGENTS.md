@@ -26,7 +26,7 @@ Recruiters and senior AI or analytics managers. They should understand each proj
 
 - Design: **Swiss Signal** (chosen by Amay 2026-12-31). Flat Swiss typography and grid: strong rules, uppercase micro-labels, square corners, generous spacing, no gradients, no emoji.
 - Fonts: Inter (Helvetica Neue fallback) for headings and text, tight letter-spacing on headings.
-- Colours: strict 2+1 palette — black `#0A0A0A` + white `#FFFFFF`, with signal red `#E30613` as the single accent (brighter `#FF4D42` in dark mode for legibility). No saffron, no other accent colours.
+- Colours: strict 2+1 palette — Cashmere `#EDE8DF` + Espresso `#382D28`, with Cornflower Blue `#5674C9` as the single accent (dark mode: Deep Espresso `#1B1614` + Cashmere `#EDE8DF` + Cornflower `#7B96E8` for legibility; chosen by Amay 2027-01-01). No other accent colours.
 - All colours are tokens at the top of `css/site.css`, with dark-mode values. Use the tokens; do not hard-code colours.
 - Day mode is the default; visitors toggle day/dark in the header and the choice persists. Visitors do not choose colour schemes.
 - Buttons: modern but professional — hover-fill sweep, arrow slide, subtle shine, magnetic pull on hover-capable devices, tactile press. The floating contact dock is the one liquid-glass element, with labels expanding on hover. All motion respects `prefers-reduced-motion`.
