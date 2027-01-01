@@ -92,7 +92,7 @@
   if (heroType && !reduceMotion) {
     var phrases = [
       'Hey, I’m Amay Passi.',
-      'Data analyst first. Builder with AI.',
+      'Data analyst first — AI builder by curiosity.',
       'From messy spreadsheets to live tools.',
       'I find the gap, then build the fix.',
       'Power BI, SQL, and applied AI.',
