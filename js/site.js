@@ -1,6 +1,12 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
 
+  /* Always start cleanly at the top on open/refresh unless navigating to a #section hash */
+  if (!window.location.hash) {
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+
   function pills(el, items, cur, on) {
     if (!el) return;
     el.innerHTML = '';
@@ -92,7 +98,7 @@
   if (heroType && !reduceMotion) {
     var phrases = [
       'Hey, I’m Amay Passi.',
-      'Data analyst by trade — AI builder by obsession.',
+      'Data analyst by trade, AI builder by obsession.',
       'From messy spreadsheets to live tools.',
       'I find the gap, then build the fix.',
       'Power BI, SQL, and applied AI.',
