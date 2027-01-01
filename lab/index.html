@@ -6,18 +6,28 @@
 <title>Lab — Amay Passi</title>
 <meta name="description" content="Personal tools and working demos built by Amay Passi, including APTO, a Spanish driving theory trainer.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23E30613'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<link rel="stylesheet" href="/css/site.css?v=9">
+<link rel="stylesheet" href="/css/site.css?v=20">
 </head>
 <body>
+<div class="site-bg" aria-hidden="true">
+  <div class="hero-glow">
+    <span class="glow-blob blob-gold"></span>
+    <span class="glow-blob blob-teal"></span>
+    <span class="glow-blob blob-peach"></span>
+    <span class="glow-blob blob-sky"></span>
+  </div>
+  <div class="hero-dots"></div>
+</div>
 <a class="skip-link" href="#lab-main">Skip to main content</a>
 
 <header class="top-bar">
   <div class="wrap top-inner">
     <div class="top-left">
-      <a class="brand disp" href="/"><span class="dot" aria-hidden="true"></span>Amay Passi</a>
+      <a class="brand disp" href="/" aria-label="Amay Passi — Home"><svg class="brand-home" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="m22 10.5l-9.117-7.678a1.37 1.37 0 0 0-1.765 0L2 10.5"/><path d="M20.5 9.5V16c0 2.346 0 3.518-.62 4.326a3 3 0 0 1-.554.554c-.808.62-1.98.62-4.326.62V17c0-1.414 0-2.121-.44-2.56C14.122 14 13.415 14 12 14s-2.121 0-2.56.44C9 14.878 9 15.585 9 17v4.5c-2.346 0-3.518 0-4.326-.62a3 3 0 0 1-.554-.554c-.62-.808-.62-1.98-.62-4.326V9.5"/></g></svg>Amay Passi</a>
       <nav class="primary-nav" aria-label="Sections">
         <a href="/#story">My Story</a>
         <a href="/#help">How I Help</a>
@@ -27,7 +37,14 @@
       </nav>
     </div>
     <div class="top-right">
-      <button class="theme-toggle press" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+      <button class="theme-toggle press" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span class="theme-icon icon-moon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span class="theme-icon icon-sun" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+      </button>
       <a class="btn dark press" href="/#contact">Get in touch</a>
       <button class="menu-btn press" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
     </div>
@@ -47,7 +64,7 @@
 <main id="lab-main" class="wrap">
   <section class="labhero">
     <p class="kicker">Lab</p>
-    <h1>Tools I build.<br>Things I test.</h1>
+    <h1>Tools I build.<br>Things I <em>test.</em></h1>
     <p class="sec-p" style="font-size:19px">Working demos and personal tools, in one place. Some are open to try right now; some are login-only.</p>
   </section>
 
@@ -99,6 +116,6 @@
   <a class="em press" href="mailto:amaypassi@gmail.com" aria-label="Email Amay at amaypassi@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="2" y="5" width="20" height="14"/><path d="m2 7 10 7L22 7"/></svg><span class="num">amaypassi@gmail.com</span></a>
 </nav>
 
-<script src="/js/site.js?v=9"></script>
+<script src="/js/site.js?v=20"></script>
 </body>
 </html>

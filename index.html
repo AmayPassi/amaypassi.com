@@ -6,79 +6,92 @@
 <title>Amay Passi — Senior Data Analyst who builds with AI</title>
 <meta name="description" content="Hey, I'm Amay Passi — a Senior Data Analyst in Barcelona with 4+ years of enterprise analytics experience who directs AI coding agents to build working software. Explore my story, experience, and seven live demos.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23E30613'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=20">
 <link rel="stylesheet" href="css/reel.css">
 </head>
 <body>
+<div class="site-bg" aria-hidden="true">
+  <div class="hero-glow">
+    <span class="glow-blob blob-gold"></span>
+    <span class="glow-blob blob-teal"></span>
+    <span class="glow-blob blob-peach"></span>
+    <span class="glow-blob blob-sky"></span>
+  </div>
+  <div class="hero-dots"></div>
+</div>
 <a class="skip-link" href="#top">Skip to main content</a>
 
 <header class="top-bar">
   <div class="wrap top-inner">
     <div class="top-left">
-      <a class="brand disp" href="#top"><span class="dot" aria-hidden="true"></span>Amay Passi</a>
-      <nav class="primary-nav" aria-label="Sections">
-        <a href="#story" data-sec="story">My Story</a>
-        <a href="#help" data-sec="help">How I Help</a>
-        <a href="#experience" data-sec="experience">Experience</a>
-        <a href="#skills" data-sec="skills">Live Demos</a>
-        <a href="/lab">Lab</a>
-      </nav>
+      <a class="brand disp" href="#top" aria-label="Amay Passi — Home"><svg class="brand-home" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="m22 10.5l-9.117-7.678a1.37 1.37 0 0 0-1.765 0L2 10.5"/><path d="M20.5 9.5V16c0 2.346 0 3.518-.62 4.326a3 3 0 0 1-.554.554c-.808.62-1.98.62-4.326.62V17c0-1.414 0-2.121-.44-2.56C14.122 14 13.415 14 12 14s-2.121 0-2.56.44C9 14.878 9 15.585 9 17v4.5c-2.346 0-3.518 0-4.326-.62a3 3 0 0 1-.554-.554c-.62-.808-.62-1.98-.62-4.326V9.5"/></g></svg>Amay Passi</a>
     </div>
     <div class="top-right">
-      <button class="theme-toggle press" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
-      <button class="btn cv-top press no-arrow" type="button" data-print-cv>Save CV</button>
-      <a class="btn dark press" href="#contact">Get in touch</a>
-      <button class="menu-btn press" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+      <button class="theme-toggle press" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span class="theme-icon icon-moon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span class="theme-icon icon-sun" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+      </button>
+      <a class="top-contact press" href="#contact">Get in touch</a>
+      <button class="menu-btn press" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="wrap">
-      <a href="#story"><span>My Story</span><span class="mono">01</span></a>
-      <a href="#help"><span>How I Help</span><span class="mono">02</span></a>
-      <a href="#experience"><span>Experience &amp; CV</span><span class="mono">03</span></a>
-      <a href="#skills"><span>Seven Live Demos</span><span class="mono">04</span></a>
+  <div class="mobile-menu" id="mobileMenu" aria-label="Site navigation">
+    <div class="menu-panel">
+      <a href="#story" data-sec="story"><span>My Story</span><span class="mono">01</span></a>
+      <a href="#help" data-sec="help"><span>How I Help</span><span class="mono">02</span></a>
+      <a href="#experience" data-sec="experience"><span>Experience &amp; CV</span><span class="mono">03</span></a>
+      <a href="#skills" data-sec="skills"><span>Live Demos</span><span class="mono">04</span></a>
       <a href="/lab"><span>Lab (APTO &amp; Tools)</span><span class="mono">05</span></a>
-      <a href="#contact"><span>Contact</span><span class="mono">06</span></a>
+      <a href="#contact" data-sec="contact"><span>Contact</span><span class="mono">06</span></a>
       <button class="m-print" type="button" data-print-cv><span>Print / Save PDF CV</span><span class="mono">PDF</span></button>
     </div>
   </div>
   <div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scrollFill"></div></div>
 </header>
 
-<main id="top" class="wrap">
+<main id="top">
 
-  <!-- CHAPTER 01: HERO -->
-  <div class="status-strip">
-    <span class="live">Senior Data Analyst · Allianz Technology, Barcelona</span>
-    <span class="mono">4+ YEARS · APAC &amp; EUROPE · POWER BI · SQL · APPLIED AI</span>
-  </div>
+  <!-- CHAPTER 01: FULL-VIEWPORT HERO -->
+  <section class="hero-stage" id="hero" aria-label="Introduction">
 
-  <div class="hero">
-    <div>
-      <p class="kicker">Hey, I’m Amay</p>
-      <h1>I find the problem in the data, then build the <span class="red">fix with AI.</span></h1>
-      <p class="lead">I’m a Senior Data Analyst in Barcelona with 4+ years of enterprise analytics experience across Europe and APAC. I turn complex datasets into executive visuals — and when a dashboard exposes a broken process, I brief, steer, and test AI coding agents to ship the working software myself.</p>
-      <div class="cta">
-        <a class="btn pri press" href="#skills">Try the 7 live demos</a>
-        <a class="btn press" href="#story">Read my story</a>
-        <button class="btn press no-arrow" type="button" data-print-cv>Print / Save PDF CV</button>
+    <div class="hero-center">
+      <div class="hero-avatar" id="heroAvatar">
+        <img class="avatar-slide avatar-blazer active" src="assets/portrait-blazer.jpg" alt="Portrait of Amay Passi in a navy blue blazer">
+        <img class="avatar-slide avatar-office" src="assets/portrait.jpg" alt="Portrait of Amay Passi in an office with a city skyline">
+        <img class="avatar-slide avatar-casual" src="assets/portrait-casual.jpg" alt="Outdoor portrait of Amay Passi">
       </div>
+
+      <p class="hero-role">Senior Data Analyst</p>
+
+      <h1 class="hero-title" aria-label="Hey, I’m Amay Passi. Senior Data Analyst in Barcelona who builds with AI.">
+        <span id="heroType">Hey, I’m Amay Passi.</span><span class="hero-cursor" aria-hidden="true">|</span>
+      </h1>
+
+      <nav class="hero-nav" aria-label="Jump to section">
+        <a class="hero-pill press" href="#story">My Story</a>
+        <a class="hero-pill press" href="#help">How I Help</a>
+        <a class="hero-pill press" href="#experience">Experience</a>
+        <a class="hero-pill press" href="#skills">Live Demos</a>
+        <a class="hero-pill press" href="/lab">Lab</a>
+      </nav>
     </div>
 
-    <div class="portrait-wrap">
-      <div class="portrait">
-        <img src="assets/portrait.jpg" width="308" height="385" alt="Portrait of Amay Passi in a suit, standing in an office with a city skyline behind him">
-      </div>
-      <div class="portrait-meta">
-        <span>Fig. 01 — Amay Passi</span>
-        <span class="mono">Barcelona, ES</span>
-      </div>
-    </div>
-  </div>
+    <a class="hero-scroll press" href="#story" aria-label="Scroll to My Story">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </a>
+  </section>
 
+  <div class="wrap">
   <div class="facts" aria-label="Key career highlights">
     <div><b>4+ years</b><span>of enterprise analytics across Europe and APAC</span></div>
     <div><b>10+</b><span>executive Power BI dashboards delivered</span></div>
@@ -91,7 +104,7 @@
     <div class="sec-head">
       <div>
         <p class="kicker">Chapter 01 · My Story</p>
-        <h2 class="sec-h">Analyst first. Builder by curiosity.</h2>
+        <h2 class="sec-h">Analyst first. Builder by <em>curiosity.</em></h2>
         <p class="sec-p">I studied business and business intelligence, not computer science. Step through how I went from predicting US elections in Maastricht to building live internal tools with AI in Barcelona.</p>
       </div>
     </div>
@@ -145,7 +158,7 @@
     <div class="sec-head">
       <div>
         <p class="kicker">Chapter 02 · How I Help</p>
-        <h2 class="sec-h">Four problems I solve for analytics and business teams.</h2>
+        <h2 class="sec-h">Four problems I solve for <em>analytics and business</em> teams.</h2>
         <p class="sec-p">Every capability below links straight to a live interactive demo modelled on real work.</p>
       </div>
     </div>
@@ -206,7 +219,7 @@
     <div class="sec-head">
       <div>
         <p class="kicker">Chapter 03 · Experience &amp; Living CV</p>
-        <h2 class="sec-h">4+ years owning analytics end-to-end.</h2>
+        <h2 class="sec-h">4+ years owning analytics <em>end-to-end.</em></h2>
         <p class="sec-p">Updated through 2027 across Europe and APAC. Browse the interactive role deck or save a clean one-page PDF CV.</p>
       </div>
       <div class="deck-controls">
@@ -318,7 +331,7 @@
     <div class="sec-head">
       <div>
         <p class="kicker">Chapter 04 · Proof You Can Try</p>
-        <h2 class="sec-h">Seven skills, each with a live demo.</h2>
+        <h2 class="sec-h">Seven skills, each with a <em>live demo.</em></h2>
         <p class="sec-p">Every skill on this page has an interactive demo modelled on a real project and running on invented data. Pick a skill below.</p>
       </div>
     </div>
@@ -533,7 +546,7 @@
 
     <div class="contact">
       <p class="kicker" style="color:var(--accent)">Let’s Talk</p>
-      <h2>Have a role in mind, or a process that needs fixing?</h2>
+      <h2>Have a role in mind, or a process that needs <em>fixing?</em></h2>
       <p style="max-width:38em;font-size:18px;opacity:0.88">I’m always happy to jump on a quick call and walk you through any of these projects live.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
         <a class="btn pri press" href="mailto:amaypassi@gmail.com">amaypassi@gmail.com</a>
@@ -544,6 +557,7 @@
     </div>
   </section>
 
+  </div>
 </main>
 
 <div class="wrap">
@@ -618,6 +632,6 @@
   <a class="em press" href="mailto:amaypassi@gmail.com" aria-label="Email Amay at amaypassi@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="2" y="5" width="20" height="14"/><path d="m2 7 10 7L22 7"/></svg><span class="num">amaypassi@gmail.com</span></a>
 </nav>
 
-<script src="js/site.js?v=9"></script>
+<script src="js/site.js?v=20"></script>
 </body>
 </html>
