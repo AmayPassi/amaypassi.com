@@ -92,9 +92,12 @@
   if (heroType && !reduceMotion) {
     var phrases = [
       'Hey, I’m Amay Passi.',
-      'I find the story in messy data.',
-      'I steer AI to build real tools.',
-      'Based in Barcelona.'
+      'Data analyst first. Builder with AI.',
+      'From messy spreadsheets to live tools.',
+      'I find the gap, then build the fix.',
+      'Power BI, SQL, and applied AI.',
+      'Teaching teams what AI can actually ship.',
+      'Based in Barcelona. Curious everywhere.'
     ];
     var pi = 0, ai = 0, ci = phrases[0].length, deleting = false;
     showAvatar(0);
